@@ -18,38 +18,42 @@ for stmt in queries["setup"].split(";"):
     if stmt.strip():
         con.execute(stmt)
 
-def q(name):
-    return pd.read_sql_query(queries[name], con)
-
+q = lambda name: pd.read_sql_query(queries[name], con)
+close = lambda a, b, tol=.06: abs(a - b) < tol
 checks = []
 def check(label, ok):
-    checks.append(ok); print(("PASS  " if ok else "FAIL  ") + label)
+    checks.append(bool(ok)); print(("PASS  " if ok else "FAIL  ") + label)
 
 k = q("kpis_by_year").set_index("yr")
-check("KPIs by year (revenue, profit, orders, margin)", all(
-    abs(k.loc[int(y), c] - M["kpi"][y][m]) < 1 for y in M["kpi"] for c, m in
-    [("revenue", "revenue"), ("profit", "profit"), ("orders", "orders"), ("margin_pct", "margin")]))
+check("KPIs by year (revenue, profit, orders, customers, margin)", all(
+    close(k.loc[int(y), c], M["kpi"][y][m], 1 if c in ("revenue", "profit") else .06) for y in M["kpi"]
+    for c, m in [("revenue", "revenue"), ("profit", "profit"), ("orders", "orders"), ("customers", "customers"), ("margin_pct", "margin")]))
 mo = q("monthly_trend")
-check("Monthly trend (24 months)", len(mo) == len(M["monthly"]) and all(abs(a - b["revenue"]) <= 1 for a, b in zip(mo.revenue, M["monthly"])))
+check("Monthly trend (48 months)", len(mo) == len(M["monthly"]) == 48 and all(close(a, b["revenue"], 1) for a, b in zip(mo.revenue, M["monthly"])))
+check("Q4 share of revenue", close(q("q4_share").iloc[0, 0], M["q4_share"]))
 cat = q("category_margin").set_index("category")
-check("Category margin", all(abs(cat.loc[c["name"], "margin_pct"] - c["margin"]) < .06 for c in M["category"]))
-ch = q("channel_margin_and_repeat").set_index("channel")
-check("Channel margin and repeat rate", all(abs(ch.loc[c["name"], "margin_pct"] - c["margin"]) < .06 and abs(ch.loc[c["name"], "repeat_rate_pct"] - M["repeat"][c["name"]]) < .06 for c in M["channel"]))
-db = q("discount_bands")
-check("Discount bands", all(abs(a - b["margin"]) < .06 for a, b in zip(db.margin_pct, M["discount_bands"])))
-hol = q("holiday_vs_rest_margin").set_index("category")
-check("Holiday vs rest margin", all(abs(hol.loc[c, "holiday_margin_pct"] - v["holiday"]) < .06 and abs(hol.loc[c, "rest_margin_pct"] - v["rest"]) < .06 for c, v in M["holiday_margin"].items()))
-rg = q("region_yoy").set_index("region")
-check("Region YoY", all(abs(rg.loc[r["name"], "yoy_pct"] - r["yoy"]) < .06 for r in M["region"]))
-check("Top-20% customer share", abs(q("top20_customer_share").iloc[0, 0] - M["top20_share"]) < .06)
-check("Overall repeat rate", abs(q("overall_repeat_rate").iloc[0, 0] - M["repeat_overall"]) < .06)
+check("Category margin and discount", all(close(cat.loc[c["name"], "margin_pct"], c["margin"]) and close(cat.loc[c["name"], "avg_discount_pct"], c["discount"]) for c in M["category"]))
+sub = q("subcategory_margin").set_index("sub_category")
+check("Sub-category margin (17 sub-categories)", len(sub) == len(M["subcategory"]) == 17 and all(close(sub.loc[c["name"], "margin_pct"], c["margin"]) for c in M["subcategory"]))
+sg = q("segment_margin").set_index("segment")
+check("Segment margin", all(close(sg.loc[c["name"], "margin_pct"], c["margin"]) for c in M["segment"]))
+rg = q("region_margin_yoy").set_index("region")
+check("Region margin and year-over-year growth", all(close(rg.loc[c["name"], "margin_pct"], c["margin"]) and close(rg.loc[c["name"], "yoy_pct"], c["yoy"]) for c in M["region"]))
+db = q("discount_bands").set_index("band")
+check("Discount bands (lines, profit, margin)", all(db.loc[b["band"], "lines"] == b["lines"] and close(db.loc[b["band"], "profit"], b["profit"], 1) and close(db.loc[b["band"], "margin_pct"], b["margin"]) for b in M["discount_bands"]))
+o20 = q("over20_discount_summary").iloc[0]
+check("Lines discounted over 20%", o20.lines == M["over20"]["lines"] and close(o20.profit, M["over20"]["profit"], 1) and close(o20.margin_pct, M["over20"]["margin"]))
+check("Top-20% customer share", close(q("top20_customer_share").iloc[0, 0], M["top20_share"]))
+opc = q("orders_per_customer").iloc[0]
+check("Orders per customer and repeat rate", close(opc.orders_per_customer, M["orders_per_customer"]) and close(opc.repeat_rate_pct, M["repeat_overall"]))
 cr = q("cohort_retention")
 ok = True
 for c in M["cohorts"]:
-    sub = cr[cr.cohort == c["cohort"]].set_index("age").retention_pct
+    sub_ = cr[cr.cohort == int(c["cohort"])].set_index("age").retention_pct
+    ok &= int(cr[cr.cohort == int(c["cohort"])].cohort_size.iloc[0]) == c["size"]
     for a, v in enumerate(c["ret"]):
-        if v is None: ok &= a not in sub.index
-        else: ok &= a in sub.index and abs(sub[a] - v) < .06 or (v == 0 and a not in sub.index)
+        if v is None: ok &= a not in sub_.index
+        else: ok &= (a in sub_.index and close(sub_[a], v)) or (v == 0 and a not in sub_.index)
 check("Cohort retention matrix", ok)
 
 if "--show" in sys.argv:

@@ -1,522 +1,736 @@
 {
+ "years": [
+  2014,
+  2015,
+  2016,
+  2017
+ ],
  "kpi": {
-  "2024": {
-   "revenue": 138257.0,
-   "profit": 52123.0,
-   "orders": 4012,
-   "customers": 2067,
-   "aov": 34.46,
-   "margin": 37.7
+  "2014": {
+   "revenue": 484247.0,
+   "profit": 49544.0,
+   "orders": 969,
+   "customers": 595,
+   "aov": 499.74,
+   "margin": 10.2
   },
-  "2025": {
-   "revenue": 177943.0,
-   "profit": 68457.0,
-   "orders": 5088,
-   "customers": 2649,
-   "aov": 34.97,
-   "margin": 38.5
+  "2015": {
+   "revenue": 470533.0,
+   "profit": 61619.0,
+   "orders": 1038,
+   "customers": 573,
+   "aov": 453.31,
+   "margin": 13.1
+  },
+  "2016": {
+   "revenue": 609206.0,
+   "profit": 81795.0,
+   "orders": 1315,
+   "customers": 638,
+   "aov": 463.27,
+   "margin": 13.4
+  },
+  "2017": {
+   "revenue": 733215.0,
+   "profit": 93439.0,
+   "orders": 1687,
+   "customers": 693,
+   "aov": 434.63,
+   "margin": 12.7
   }
+ },
+ "kpi_all": {
+  "revenue": 2297201.0,
+  "profit": 286397.0,
+  "orders": 5009,
+  "customers": 793,
+  "aov": 458.61,
+  "margin": 12.5
  },
  "monthly": [
   {
-   "month": "2024-01",
-   "revenue": 6742.0,
-   "profit": 2544.0,
-   "orders": 184
+   "month": "2014-01",
+   "revenue": 14237.0,
+   "profit": 2450.0,
+   "orders": 32
   },
   {
-   "month": "2024-02",
-   "revenue": 6277.0,
-   "profit": 2395.0,
-   "orders": 177
+   "month": "2014-02",
+   "revenue": 4520.0,
+   "profit": 862.0,
+   "orders": 28
   },
   {
-   "month": "2024-03",
-   "revenue": 10575.0,
-   "profit": 3973.0,
-   "orders": 283
+   "month": "2014-03",
+   "revenue": 55691.0,
+   "profit": 499.0,
+   "orders": 71
   },
   {
-   "month": "2024-04",
-   "revenue": 9572.0,
-   "profit": 3649.0,
-   "orders": 290
+   "month": "2014-04",
+   "revenue": 28295.0,
+   "profit": 3489.0,
+   "orders": 66
   },
   {
-   "month": "2024-05",
-   "revenue": 10899.0,
-   "profit": 4280.0,
-   "orders": 334
+   "month": "2014-05",
+   "revenue": 23648.0,
+   "profit": 2739.0,
+   "orders": 69
   },
   {
-   "month": "2024-06",
-   "revenue": 10984.0,
-   "profit": 4249.0,
-   "orders": 320
+   "month": "2014-06",
+   "revenue": 34595.0,
+   "profit": 4977.0,
+   "orders": 66
   },
   {
-   "month": "2024-07",
-   "revenue": 10228.0,
-   "profit": 3835.0,
-   "orders": 310
+   "month": "2014-07",
+   "revenue": 33946.0,
+   "profit": -841.0,
+   "orders": 65
   },
   {
-   "month": "2024-08",
-   "revenue": 11417.0,
-   "profit": 4482.0,
-   "orders": 336
+   "month": "2014-08",
+   "revenue": 27909.0,
+   "profit": 5318.0,
+   "orders": 72
   },
   {
-   "month": "2024-09",
-   "revenue": 13254.0,
-   "profit": 5094.0,
-   "orders": 360
+   "month": "2014-09",
+   "revenue": 81777.0,
+   "profit": 8328.0,
+   "orders": 130
   },
   {
-   "month": "2024-10",
-   "revenue": 15578.0,
-   "profit": 6161.0,
-   "orders": 429
+   "month": "2014-10",
+   "revenue": 31453.0,
+   "profit": 3448.0,
+   "orders": 78
   },
   {
-   "month": "2024-11",
-   "revenue": 15711.0,
-   "profit": 5451.0,
-   "orders": 481
+   "month": "2014-11",
+   "revenue": 78629.0,
+   "profit": 9292.0,
+   "orders": 151
   },
   {
-   "month": "2024-12",
-   "revenue": 17020.0,
-   "profit": 6010.0,
-   "orders": 508
+   "month": "2014-12",
+   "revenue": 69546.0,
+   "profit": 8984.0,
+   "orders": 141
   },
   {
-   "month": "2025-01",
-   "revenue": 15074.0,
-   "profit": 5958.0,
-   "orders": 413
+   "month": "2015-01",
+   "revenue": 18174.0,
+   "profit": -3281.0,
+   "orders": 29
   },
   {
-   "month": "2025-02",
-   "revenue": 13663.0,
-   "profit": 5176.0,
-   "orders": 387
+   "month": "2015-02",
+   "revenue": 11951.0,
+   "profit": 2814.0,
+   "orders": 36
   },
   {
-   "month": "2025-03",
-   "revenue": 14650.0,
-   "profit": 5824.0,
-   "orders": 409
+   "month": "2015-03",
+   "revenue": 38726.0,
+   "profit": 9732.0,
+   "orders": 79
   },
   {
-   "month": "2025-04",
-   "revenue": 15711.0,
-   "profit": 6175.0,
-   "orders": 440
+   "month": "2015-04",
+   "revenue": 34195.0,
+   "profit": 4187.0,
+   "orders": 72
   },
   {
-   "month": "2025-05",
-   "revenue": 16469.0,
-   "profit": 6479.0,
-   "orders": 445
+   "month": "2015-05",
+   "revenue": 30132.0,
+   "profit": 4668.0,
+   "orders": 74
   },
   {
-   "month": "2025-06",
-   "revenue": 14976.0,
-   "profit": 5967.0,
-   "orders": 423
+   "month": "2015-06",
+   "revenue": 24797.0,
+   "profit": 3336.0,
+   "orders": 68
   },
   {
-   "month": "2025-07",
-   "revenue": 12714.0,
-   "profit": 4821.0,
-   "orders": 355
+   "month": "2015-07",
+   "revenue": 28765.0,
+   "profit": 3289.0,
+   "orders": 66
   },
   {
-   "month": "2025-08",
-   "revenue": 14497.0,
-   "profit": 5621.0,
-   "orders": 400
+   "month": "2015-08",
+   "revenue": 36898.0,
+   "profit": 5356.0,
+   "orders": 68
   },
   {
-   "month": "2025-09",
-   "revenue": 14497.0,
-   "profit": 5647.0,
-   "orders": 422
+   "month": "2015-09",
+   "revenue": 64596.0,
+   "profit": 8209.0,
+   "orders": 140
   },
   {
-   "month": "2025-10",
-   "revenue": 14342.0,
-   "profit": 5570.0,
-   "orders": 421
+   "month": "2015-10",
+   "revenue": 31405.0,
+   "profit": 2817.0,
+   "orders": 87
   },
   {
-   "month": "2025-11",
-   "revenue": 15561.0,
-   "profit": 5605.0,
-   "orders": 476
+   "month": "2015-11",
+   "revenue": 75973.0,
+   "profit": 12475.0,
+   "orders": 158
   },
   {
-   "month": "2025-12",
-   "revenue": 15788.0,
-   "profit": 5613.0,
-   "orders": 497
+   "month": "2015-12",
+   "revenue": 74920.0,
+   "profit": 8017.0,
+   "orders": 161
+  },
+  {
+   "month": "2016-01",
+   "revenue": 18542.0,
+   "profit": 2825.0,
+   "orders": 48
+  },
+  {
+   "month": "2016-02",
+   "revenue": 22979.0,
+   "profit": 5005.0,
+   "orders": 45
+  },
+  {
+   "month": "2016-03",
+   "revenue": 51716.0,
+   "profit": 3612.0,
+   "orders": 86
+  },
+  {
+   "month": "2016-04",
+   "revenue": 38750.0,
+   "profit": 2978.0,
+   "orders": 89
+  },
+  {
+   "month": "2016-05",
+   "revenue": 56988.0,
+   "profit": 8662.0,
+   "orders": 108
+  },
+  {
+   "month": "2016-06",
+   "revenue": 40345.0,
+   "profit": 4750.0,
+   "orders": 97
+  },
+  {
+   "month": "2016-07",
+   "revenue": 39262.0,
+   "profit": 4433.0,
+   "orders": 96
+  },
+  {
+   "month": "2016-08",
+   "revenue": 31115.0,
+   "profit": 2062.0,
+   "orders": 90
+  },
+  {
+   "month": "2016-09",
+   "revenue": 73410.0,
+   "profit": 9329.0,
+   "orders": 192
+  },
+  {
+   "month": "2016-10",
+   "revenue": 59688.0,
+   "profit": 16243.0,
+   "orders": 105
+  },
+  {
+   "month": "2016-11",
+   "revenue": 79412.0,
+   "profit": 4011.0,
+   "orders": 183
+  },
+  {
+   "month": "2016-12",
+   "revenue": 96999.0,
+   "profit": 17885.0,
+   "orders": 176
+  },
+  {
+   "month": "2017-01",
+   "revenue": 43971.0,
+   "profit": 7140.0,
+   "orders": 69
+  },
+  {
+   "month": "2017-02",
+   "revenue": 20301.0,
+   "profit": 1614.0,
+   "orders": 53
+  },
+  {
+   "month": "2017-03",
+   "revenue": 58872.0,
+   "profit": 14752.0,
+   "orders": 118
+  },
+  {
+   "month": "2017-04",
+   "revenue": 36522.0,
+   "profit": 933.0,
+   "orders": 116
+  },
+  {
+   "month": "2017-05",
+   "revenue": 44261.0,
+   "profit": 6343.0,
+   "orders": 118
+  },
+  {
+   "month": "2017-06",
+   "revenue": 52982.0,
+   "profit": 8223.0,
+   "orders": 133
+  },
+  {
+   "month": "2017-07",
+   "revenue": 45264.0,
+   "profit": 6953.0,
+   "orders": 111
+  },
+  {
+   "month": "2017-08",
+   "revenue": 63121.0,
+   "profit": 9041.0,
+   "orders": 111
+  },
+  {
+   "month": "2017-09",
+   "revenue": 87867.0,
+   "profit": 10992.0,
+   "orders": 226
+  },
+  {
+   "month": "2017-10",
+   "revenue": 77777.0,
+   "profit": 9275.0,
+   "orders": 147
+  },
+  {
+   "month": "2017-11",
+   "revenue": 118448.0,
+   "profit": 9690.0,
+   "orders": 261
+  },
+  {
+   "month": "2017-12",
+   "revenue": 83829.0,
+   "profit": 8483.0,
+   "orders": 224
   }
  ],
+ "q4_share": 38.2,
  "category": [
   {
-   "name": "Equipment",
-   "revenue": 80898.0,
-   "profit": 19034.0,
-   "margin": 23.5,
-   "discount": 10.5,
-   "orders": 1351
+   "name": "Technology",
+   "revenue": 836154.0,
+   "profit": 145455.0,
+   "margin": 17.4,
+   "discount": 19.5,
+   "lines": 1847
   },
   {
-   "name": "Subscriptions",
-   "revenue": 73654.0,
-   "profit": 35788.0,
-   "margin": 48.6,
-   "discount": 8.1,
-   "orders": 1068
+   "name": "Furniture",
+   "revenue": 742000.0,
+   "profit": 18451.0,
+   "margin": 2.5,
+   "discount": 20.0,
+   "lines": 2121
   },
   {
-   "name": "Whole Bean",
-   "revenue": 71946.0,
-   "profit": 32439.0,
-   "margin": 45.1,
-   "discount": 8.2,
-   "orders": 3517
-  },
-  {
-   "name": "Ground & Pods",
-   "revenue": 55065.0,
-   "profit": 19355.0,
-   "margin": 35.1,
-   "discount": 10.6,
-   "orders": 2452
-  },
-  {
-   "name": "Merch & Gifts",
-   "revenue": 34636.0,
-   "profit": 13963.0,
-   "margin": 40.3,
-   "discount": 8.2,
-   "orders": 712
+   "name": "Office Supplies",
+   "revenue": 719047.0,
+   "profit": 122491.0,
+   "margin": 17.0,
+   "discount": 20.0,
+   "lines": 6026
   }
  ],
- "channel": [
+ "subcategory": [
   {
-   "name": "Organic Search",
-   "revenue": 100899.0,
-   "profit": 41187.0,
-   "margin": 40.8,
-   "discount": 5.2,
-   "orders": 2813
+   "name": "Tables",
+   "revenue": 206966.0,
+   "profit": -17725.0,
+   "margin": -8.6,
+   "discount": 25.5,
+   "lines": 319
   },
   {
-   "name": "Email",
-   "revenue": 88978.0,
-   "profit": 35110.0,
-   "margin": 39.5,
-   "discount": 7.0,
-   "orders": 2454
+   "name": "Bookcases",
+   "revenue": 114880.0,
+   "profit": -3473.0,
+   "margin": -3.0,
+   "discount": 22.5,
+   "lines": 228
   },
   {
-   "name": "Paid Social",
-   "revenue": 67317.0,
-   "profit": 21826.0,
-   "margin": 32.4,
-   "discount": 17.1,
-   "orders": 2112
+   "name": "Supplies",
+   "revenue": 46674.0,
+   "profit": -1189.0,
+   "margin": -2.5,
+   "discount": 7.5,
+   "lines": 190
   },
   {
-   "name": "Marketplace",
-   "revenue": 32319.0,
-   "profit": 11898.0,
-   "margin": 36.8,
-   "discount": 11.3,
-   "orders": 962
+   "name": "Machines",
+   "revenue": 189239.0,
+   "profit": 3385.0,
+   "margin": 1.8,
+   "discount": 34.3,
+   "lines": 115
   },
   {
-   "name": "Referral",
-   "revenue": 26686.0,
-   "profit": 10558.0,
-   "margin": 39.6,
-   "discount": 6.3,
-   "orders": 759
+   "name": "Chairs",
+   "revenue": 328449.0,
+   "profit": 26590.0,
+   "margin": 8.1,
+   "discount": 16.6,
+   "lines": 617
+  },
+  {
+   "name": "Storage",
+   "revenue": 223844.0,
+   "profit": 21279.0,
+   "margin": 9.5,
+   "discount": 6.9,
+   "lines": 846
+  },
+  {
+   "name": "Phones",
+   "revenue": 330007.0,
+   "profit": 44516.0,
+   "margin": 13.5,
+   "discount": 16.6,
+   "lines": 889
+  },
+  {
+   "name": "Furnishings",
+   "revenue": 91705.0,
+   "profit": 13059.0,
+   "margin": 14.2,
+   "discount": 14.8,
+   "lines": 957
+  },
+  {
+   "name": "Binders",
+   "revenue": 203413.0,
+   "profit": 30222.0,
+   "margin": 14.9,
+   "discount": 38.7,
+   "lines": 1523
+  },
+  {
+   "name": "Appliances",
+   "revenue": 107532.0,
+   "profit": 18138.0,
+   "margin": 16.9,
+   "discount": 15.3,
+   "lines": 466
+  },
+  {
+   "name": "Art",
+   "revenue": 27119.0,
+   "profit": 6528.0,
+   "margin": 24.1,
+   "discount": 7.7,
+   "lines": 796
+  },
+  {
+   "name": "Accessories",
+   "revenue": 167380.0,
+   "profit": 41937.0,
+   "margin": 25.1,
+   "discount": 6.8,
+   "lines": 775
+  },
+  {
+   "name": "Fasteners",
+   "revenue": 3024.0,
+   "profit": 950.0,
+   "margin": 31.4,
+   "discount": 9.0,
+   "lines": 217
+  },
+  {
+   "name": "Copiers",
+   "revenue": 149528.0,
+   "profit": 55618.0,
+   "margin": 37.2,
+   "discount": 14.5,
+   "lines": 68
+  },
+  {
+   "name": "Envelopes",
+   "revenue": 16476.0,
+   "profit": 6964.0,
+   "margin": 42.3,
+   "discount": 8.2,
+   "lines": 254
+  },
+  {
+   "name": "Paper",
+   "revenue": 78479.0,
+   "profit": 34054.0,
+   "margin": 43.4,
+   "discount": 7.5,
+   "lines": 1370
+  },
+  {
+   "name": "Labels",
+   "revenue": 12486.0,
+   "profit": 5546.0,
+   "margin": 44.4,
+   "discount": 6.1,
+   "lines": 364
+  }
+ ],
+ "segment": [
+  {
+   "name": "Consumer",
+   "revenue": 1161401.0,
+   "profit": 134119.0,
+   "margin": 11.5,
+   "discount": 20.3,
+   "lines": 5191
+  },
+  {
+   "name": "Corporate",
+   "revenue": 706146.0,
+   "profit": 91979.0,
+   "margin": 13.0,
+   "discount": 18.3,
+   "lines": 3020
+  },
+  {
+   "name": "Home Office",
+   "revenue": 429653.0,
+   "profit": 60299.0,
+   "margin": 14.0,
+   "discount": 20.9,
+   "lines": 1783
   }
  ],
  "region": [
   {
-   "name": "East",
-   "y2024": 38639.0,
-   "y2025": 49730.0,
-   "yoy": 28.7
+   "name": "West",
+   "revenue": 725458.0,
+   "profit": 108418.0,
+   "margin": 14.9,
+   "discount": 15.6,
+   "yoy": 33.4
   },
   {
-   "name": "North",
-   "y2024": 40767.0,
-   "y2025": 59309.0,
-   "yoy": 45.5
+   "name": "East",
+   "revenue": 678781.0,
+   "profit": 91523.0,
+   "margin": 13.5,
+   "discount": 19.5,
+   "yoy": 17.9
+  },
+  {
+   "name": "Central",
+   "revenue": 501240.0,
+   "profit": 39706.0,
+   "margin": 7.9,
+   "discount": 24.6,
+   "yoy": -0.2
   },
   {
    "name": "South",
-   "y2024": 34873.0,
-   "y2025": 48474.0,
-   "yoy": 39.0
-  },
-  {
-   "name": "West",
-   "y2024": 23978.0,
-   "y2025": 20431.0,
-   "yoy": -14.8
+   "revenue": 391722.0,
+   "profit": 46749.0,
+   "margin": 11.9,
+   "discount": 21.3,
+   "yoy": 31.3
   }
  ],
+ "discount_bands": [
+  {
+   "band": "None",
+   "margin": 29.5,
+   "profit": 320988.0,
+   "lines": 4798,
+   "share": 47.4
+  },
+  {
+   "band": "1\u201310%",
+   "margin": 16.6,
+   "profit": 9029.0,
+   "lines": 94,
+   "share": 2.4
+  },
+  {
+   "band": "11\u201320%",
+   "margin": 11.6,
+   "profit": 91756.0,
+   "lines": 3709,
+   "share": 34.5
+  },
+  {
+   "band": "21\u201340%",
+   "margin": -15.3,
+   "profit": -35817.0,
+   "lines": 460,
+   "share": 10.2
+  },
+  {
+   "band": "Over 40%",
+   "margin": -77.4,
+   "profit": -99559.0,
+   "lines": 933,
+   "share": 5.6
+  }
+ ],
+ "over20": {
+  "lines": 1393,
+  "line_share": 13.9,
+  "revenue": 362770.0,
+  "profit": -135376.0,
+  "margin": -37.3
+ },
+ "loss_lines": {
+  "share": 18.7,
+  "profit": -156131.0
+ },
  "pareto": [
   {
    "pct_customers": 5,
-   "pct_revenue": 19.0
+   "pct_revenue": 18.7
   },
   {
    "pct_customers": 10,
-   "pct_revenue": 31.7
+   "pct_revenue": 30.6
   },
   {
    "pct_customers": 15,
-   "pct_revenue": 41.7
+   "pct_revenue": 39.9
   },
   {
    "pct_customers": 20,
-   "pct_revenue": 50.2
+   "pct_revenue": 48.0
   },
   {
    "pct_customers": 25,
-   "pct_revenue": 57.3
+   "pct_revenue": 55.0
   },
   {
    "pct_customers": 30,
-   "pct_revenue": 63.4
+   "pct_revenue": 60.9
   },
   {
    "pct_customers": 35,
-   "pct_revenue": 68.8
+   "pct_revenue": 66.4
   },
   {
    "pct_customers": 40,
-   "pct_revenue": 73.5
+   "pct_revenue": 71.5
   },
   {
    "pct_customers": 45,
-   "pct_revenue": 77.7
+   "pct_revenue": 75.9
   },
   {
    "pct_customers": 50,
-   "pct_revenue": 81.4
+   "pct_revenue": 80.1
   },
   {
    "pct_customers": 55,
-   "pct_revenue": 84.8
+   "pct_revenue": 83.8
   },
   {
    "pct_customers": 60,
-   "pct_revenue": 87.7
+   "pct_revenue": 87.0
   },
   {
    "pct_customers": 65,
-   "pct_revenue": 90.3
+   "pct_revenue": 89.9
   },
   {
    "pct_customers": 70,
-   "pct_revenue": 92.5
+   "pct_revenue": 92.4
   },
   {
    "pct_customers": 75,
-   "pct_revenue": 94.3
+   "pct_revenue": 94.5
   },
   {
    "pct_customers": 80,
-   "pct_revenue": 96.0
+   "pct_revenue": 96.3
   },
   {
    "pct_customers": 85,
-   "pct_revenue": 97.4
+   "pct_revenue": 97.9
   },
   {
    "pct_customers": 90,
-   "pct_revenue": 98.3
+   "pct_revenue": 99.0
   },
   {
    "pct_customers": 95,
-   "pct_revenue": 99.2
+   "pct_revenue": 99.7
   },
   {
    "pct_customers": 100,
    "pct_revenue": 100.0
   }
  ],
- "top20_share": 50.2,
- "repeat": {
-  "Email": 67.7,
-  "Marketplace": 50.7,
-  "Organic Search": 64.3,
-  "Paid Social": 40.9,
-  "Referral": 63.4
- },
- "repeat_overall": 56.3,
- "discount_bands": [
-  {
-   "band": "0\u20135%",
-   "margin": 42.8,
-   "share": 38.3
-  },
-  {
-   "band": "5\u201310%",
-   "margin": 39.9,
-   "share": 29.0
-  },
-  {
-   "band": "10\u201320%",
-   "margin": 33.2,
-   "share": 28.4
-  },
-  {
-   "band": "20%+",
-   "margin": 17.8,
-   "share": 4.3
-  }
- ],
- "q4_share": 29.7,
- "holiday_margin": {
-  "Equipment": {
-   "holiday": 14.5,
-   "rest": 25.5
-  },
-  "Ground & Pods": {
-   "holiday": 27.3,
-   "rest": 37.1
-  },
-  "Merch & Gifts": {
-   "holiday": 40.7,
-   "rest": 40.2
-  },
-  "Subscriptions": {
-   "holiday": 48.3,
-   "rest": 48.7
-  },
-  "Whole Bean": {
-   "holiday": 45.3,
-   "rest": 45.0
-  }
- },
+ "top20_share": 48.0,
+ "orders_per_customer": 6.3,
+ "repeat_overall": 98.5,
  "cohorts": [
   {
-   "cohort": "2024Q1",
-   "size": 474,
+   "cohort": "2014",
+   "size": 595,
    "ret": [
     100.0,
-    41.4,
-    22.4,
-    11.4,
-    8.6,
-    3.6,
-    2.3,
-    1.9
+    73.4,
+    81.5,
+    86.9
    ]
   },
   {
-   "cohort": "2024Q2",
-   "size": 483,
+   "cohort": "2015",
+   "size": 136,
    "ret": [
     100.0,
-    39.1,
-    23.8,
-    14.5,
-    10.6,
-    5.2,
-    2.9,
+    75.0,
+    88.2,
     null
    ]
   },
   {
-   "cohort": "2024Q3",
-   "size": 454,
+   "cohort": "2016",
+   "size": 51,
    "ret": [
     100.0,
-    40.3,
-    22.5,
-    13.2,
-    7.7,
-    5.5,
+    88.2,
     null,
     null
    ]
   },
   {
-   "cohort": "2024Q4",
-   "size": 656,
+   "cohort": "2017",
+   "size": 11,
    "ret": [
     100.0,
-    38.7,
-    19.8,
-    13.7,
-    7.8,
-    null,
-    null,
-    null
-   ]
-  },
-  {
-   "cohort": "2025Q1",
-   "size": 431,
-   "ret": [
-    100.0,
-    36.4,
-    16.9,
-    8.6,
-    null,
-    null,
-    null,
-    null
-   ]
-  },
-  {
-   "cohort": "2025Q2",
-   "size": 500,
-   "ret": [
-    100.0,
-    39.0,
-    21.8,
-    null,
-    null,
-    null,
-    null,
-    null
-   ]
-  },
-  {
-   "cohort": "2025Q3",
-   "size": 462,
-   "ret": [
-    100.0,
-    34.4,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null
-   ]
-  },
-  {
-   "cohort": "2025Q4",
-   "size": 652,
-   "ret": [
-    100.0,
-    null,
-    null,
-    null,
-    null,
     null,
     null,
     null
@@ -525,20 +739,34 @@
  ],
  "cohort_avg": [
   100.0,
-  38.5,
-  21.2,
-  12.4,
-  8.6,
-  4.8,
-  2.6,
-  1.9
+  74.6,
+  82.7,
+  86.9
  ],
  "opportunities": {
-  "equipment_holiday_revenue": 14458.0,
-  "equipment_profit_uplift": 1590.0,
-  "paid_social_revenue": 67317.0,
-  "paid_social_profit_uplift": 2827.0,
-  "west_revenue_lost": 3547.0,
-  "west_profit_at_risk": 1366.0
+  "over20_loss": 135376.0,
+  "loss_subcats": [
+   {
+    "name": "Tables",
+    "profit": -17725.0,
+    "margin": -8.6
+   },
+   {
+    "name": "Bookcases",
+    "profit": -3473.0,
+    "margin": -3.0
+   },
+   {
+    "name": "Supplies",
+    "profit": -1189.0,
+    "margin": -2.5
+   }
+  ],
+  "loss_subcat_total": 22387.0,
+  "central_revenue": 501240.0,
+  "central_margin": 7.9,
+  "rest_margin": 13.7,
+  "central_uplift": 14626.0,
+  "total_profit": 286397.0
  }
 }

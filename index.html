@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Brightleaf Coffee Co. — Sales &amp; Profitability Analysis</title>
-<meta name="claude:search" content="A business analysis case study of a fictional online coffee retailer, covering two years of sales. Interactive charts show revenue trends, category and channel profitability, regional performance, customer concentration and discount impact, followed by sized recommendations. Looks like a clean analytics report or dashboard. Also called a portfolio data-analysis project.">
+<title>Superstore Sales &amp; Profitability Analysis</title>
+<meta name="claude:search" content="A business analysis case study on four years of orders from the public Sample Superstore retail dataset. Interactive charts show revenue trends, category and sub-category profitability, discount impact, regional performance, customer concentration and cohort retention, followed by sized recommendations. Looks like a clean analytics report or dashboard. Also called a portfolio data-analysis project.">
 <script>/*!
  * Chart.js v4.4.1
  * https://www.chartjs.org
@@ -36,7 +36,7 @@ h2{font-size:22px;margin:44px 0 6px;letter-spacing:-.01em}
 .sub{color:var(--mute);margin:0 0 16px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:16px}
 .card h3{margin:0 0 2px;font-size:16px}.card p.note{margin:0 0 10px;color:var(--mute);font-size:13.5px}
-.chart{position:relative;height:290px}
+.chart{position:relative;height:290px}.chart.tall{height:430px}
 .insight{border-left:4px solid var(--c2);background:#fff7ea;border-radius:8px;padding:10px 14px;margin-top:12px;font-size:14.5px}
 .toggle{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:8px}
 .toggle button{border:0;background:#fff;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer;color:var(--mute)}
@@ -59,94 +59,95 @@ a{color:var(--brand)}
 <div class="wrap">
 <header>
   <div class="eyebrow">Business analysis case study</div>
-  <h1>Where is Brightleaf Coffee making — and losing — money?</h1>
-  <p class="lede">Two years of order data (2024–2025) for a fictional online coffee retailer, analysed to find what drives profit and where margin leaks. Revenue grew <b id="g"></b>, but growth hides three problems worth fixing. The analysis is in <a href="https://github.com/masukundani-png/brightleaf-sales-analysis/blob/main/sql/queries.sql">SQL</a> and Python, with the <a href="https://github.com/masukundani-png/brightleaf-sales-analysis">code on GitHub</a>.</p>
+  <h1>Where does Superstore make — and lose — money?</h1>
+  <p class="lede">Four years of orders (2014–2017) from <b>Sample – Superstore</b>, a widely used public retail dataset about a fictional US office-supplies retailer. Revenue grew <b id="g"></b> in 2017, but only about <b id="m"></b> of it is profit, and three problems explain why. The analysis is in <a href="https://github.com/masukundani-png/brightleaf-sales-analysis/blob/main/sql/queries.sql">SQL</a> and Python, with the <a href="https://github.com/masukundani-png/brightleaf-sales-analysis">code on GitHub</a>.</p>
 </header>
 
 <section class="kpis" id="kpis"></section>
 
 <h2>1. Growth and seasonality</h2>
-<p class="sub">Revenue and profit by month. Q4 delivers <b id="q4"></b> of two-year revenue.</p>
+<p class="sub">Revenue and profit by month. Q4 (Oct–Dec) delivers <b id="q4"></b> of four-year revenue.</p>
 <div class="card">
   <div class="toggle" id="mt"><button class="on" data-k="revenue">Revenue</button><button data-k="profit">Profit</button><button data-k="orders">Orders</button></div>
   <div class="chart"><canvas id="cMonthly"></canvas></div>
 </div>
 
-<h2>2. Profitability by category and channel</h2>
-<p class="sub">Revenue is not profit: the biggest category is also the least profitable.</p>
+<h2>2. Profitability by category</h2>
+<p class="sub">Revenue is not profit: Furniture is almost as big as Technology but earns a sliver of the profit.</p>
 <div class="grid">
-  <div class="card"><h3>Category: revenue vs. gross margin</h3><p class="note">Bars = revenue ($), line = margin (%)</p><div class="chart"><canvas id="cCat"></canvas></div>
-    <div class="insight"><b>Equipment</b> is the #1 category by revenue but earns only <b id="eqm"></b> margin, half that of Subscriptions.</div></div>
-  <div class="card"><h3>Channel: margin vs. repeat-purchase rate</h3><p class="note">Share of customers who ordered more than once, and gross margin</p><div class="chart"><canvas id="cChan"></canvas></div>
-    <div class="insight"><b>Paid Social</b> is the weakest channel on both measures: <b id="psm"></b> margin and only <b id="psr"></b> repeat rate, driven by ~17% average discounting.</div></div>
+  <div class="card"><h3>Category: revenue vs. profit margin</h3><p class="note">Bars = revenue ($), line = margin (%)</p><div class="chart"><canvas id="cCat"></canvas></div>
+    <div class="insight"><b>Furniture</b> earns a <b id="fm"></b> margin against about 17% for Technology and Office Supplies, despite similar revenue.</div></div>
+  <div class="card"><h3>Sub-category margin</h3><p class="note">Profit as % of revenue; red = loss-making</p><div class="chart tall"><canvas id="cSub"></canvas></div>
+    <div class="insight"><b>Tables</b> lose money overall (<b id="tm"></b> margin, <b id="tp"></b> in total), and so do Bookcases and Supplies.</div></div>
 </div>
 
 <h2>3. Discounting</h2>
-<p class="sub">Promotions buy volume, but deep discounts cost real margin.</p>
+<p class="sub">The clearest driver of lost profit in this data: deep discounts turn good lines into loss-makers.</p>
 <div class="grid">
-  <div class="card"><h3>Margin by discount depth</h3><p class="note">Gross margin on order lines in each discount band</p><div class="chart"><canvas id="cDisc"></canvas></div></div>
-  <div class="card"><h3>Holiday (Nov–Dec) vs. rest-of-year margin</h3><p class="note">Gross margin by category</p><div class="chart"><canvas id="cHol"></canvas></div>
-    <div class="insight">Holiday promotions cut <b>Equipment</b> margin from <b id="eqr"></b> to <b id="eqh"></b>.</div></div>
+  <div class="card"><h3>Margin by discount depth</h3><p class="note">Profit margin on order lines in each band</p><div class="chart"><canvas id="cDisc"></canvas></div></div>
+  <div class="card"><h3>Total profit by discount depth</h3><p class="note">Profit ($) earned or lost in each band</p><div class="chart"><canvas id="cDiscP"></canvas></div>
+    <div class="insight">Lines discounted over 20% are just <b id="o20s"></b> of order lines but lose <b id="o20p"></b> in total. Without them, profit would be nearly <b id="o20u"></b> higher.</div></div>
 </div>
 
 <h2>4. Regions and customers</h2>
 <div class="grid">
-  <div class="card"><h3>Revenue growth by region, 2025 vs. 2024</h3><p class="note">Year-over-year change (%)</p><div class="chart"><canvas id="cReg"></canvas></div>
-    <div class="insight"><b>West</b> is the only region shrinking (<b id="wy"></b>) while the other three grow 29–46%.</div></div>
+  <div class="card"><h3>Region: margin and 2017 growth</h3><p class="note">Profit margin (%) and revenue growth, 2017 vs. 2016 (%)</p><div class="chart"><canvas id="cReg"></canvas></div>
+    <div class="insight"><b>Central</b> has the lowest margin (<b id="cm"></b>) and flat revenue (<b id="cy"></b>) while other regions grew 18–33%. It discounts <b id="cd"></b> on average versus <b id="wd"></b> in the West.</div></div>
   <div class="card"><h3>Customer concentration</h3><p class="note">Cumulative share of revenue vs. share of customers</p><div class="chart"><canvas id="cPar"></canvas></div>
-    <div class="insight">The top 20% of customers generate <b id="t20"></b> of revenue; overall repeat rate is <b id="rr"></b>.</div></div>
+    <div class="insight">The top 20% of customers generate <b id="t20"></b> of revenue. Customers place <b id="opc"></b> orders on average.</div></div>
 </div>
 
 <h2>5. Customer retention</h2>
-<p class="sub">Quarterly acquisition cohorts: the share of each cohort that placed an order in each later quarter.</p>
+<p class="sub">Annual cohorts: the share of customers first seen in each year who ordered again in later years.</p>
 <div class="card">
   <div class="heat-wrap"><table class="heat" id="heat"></table></div>
-  <div class="insight">Only <b id="r1"></b> of new customers order again in the next quarter, and <b id="r4"></b> are still buying a year later. The first-quarter return rate has slipped from <b id="c24"></b> (2024Q1 cohort) to <b id="c25"></b> (2025Q3), so early follow-up matters.</div>
+  <div class="insight">About <b id="r1"></b> of customers order again the year after they are first seen, and <b id="rep"></b> have ordered more than once, so this is a loyal, repeat-purchase customer base. The worry is the top of the funnel: new customers fell from <b id="n15"></b> in 2015 to <b id="n16"></b> in 2016 and <b id="n17"></b> in 2017. The 2014 row includes every customer already active when the data begins.</div>
 </div>
 
 <h2>6. Recommendations</h2>
-<p class="sub">Ranked by estimated profit impact. Estimates are simple what-ifs on historical data, not forecasts.</p>
+<p class="sub">Ranked by estimated profit impact. Estimates are simple what-ifs on historical data (they ignore lost volume), not forecasts.</p>
 <div class="recs" id="recs"></div>
 
 <h2>7. What I'd do next</h2>
-<p class="sub">The analysis answers "where does margin leak?". These are the follow-ups I would run before committing budget, and the limits of what this data can show.</p>
+<p class="sub">The analysis answers "where does margin leak?". These are the follow-ups I would run before committing to changes, and the limits of what this data can show.</p>
 <div class="grid next">
-  <div class="card"><h3>Test the fixes, don't just assume them</h3><p class="note">The profit estimates are what-ifs on past data. I would A/B test a capped Equipment holiday discount and a post-purchase email flow, with a control group, and measure the effect on margin and Q+1 retention.</p></div>
-  <div class="card"><h3>Add acquisition cost</h3><p class="note">Channel margin here is gross margin only. With ad spend per channel I could report profit after acquisition cost, which would likely make Paid Social look worse, and show whether Email and Referral can absorb more investment.</p></div>
-  <div class="card"><h3>Measure whether discounts pay off</h3><p class="note">The data shows what discounts cost in margin, but not the extra volume they bring. Comparing discounted and undiscounted weeks for the same products would estimate price sensitivity and the break-even discount.</p></div>
-  <div class="card"><h3>Find out why West is shrinking</h3><p class="note">Order data cannot explain it. I would add delivery times, stock-outs, returns and local competitor pricing, and check whether lost customers were from a specific channel or cohort.</p></div>
-  <div class="card"><h3>Estimate customer lifetime value</h3><p class="note">Combine cohort retention with order value and margin to value a new customer by channel. That would set a defensible ceiling on what to spend to acquire one.</p></div>
-  <div class="card"><h3>Forecast demand for stock and cash</h3><p class="note">A seasonal forecast built on the strong Q4 peak would guide inventory and cash planning, with a forecast range and a check against a simple repeat-last-year baseline.</p></div>
+  <div class="card"><h3>Test the discount cap, don't just assume it</h3><p class="note">Removing deep discounts would also lose some sales. I would trial a 20% cap in selected regions or products with a control group, and measure the net effect on profit.</p></div>
+  <div class="card"><h3>Measure whether discounts pay off</h3><p class="note">The data shows what discounts cost in margin, not the extra volume they bring. Comparing discounted and undiscounted periods for the same products would estimate price sensitivity and a break-even discount.</p></div>
+  <div class="card"><h3>Find out why Central lags</h3><p class="note">Order data cannot explain it. I would drill down by state and product, and add shipping cost, returns and local competitor pricing, to separate discounting from product mix and logistics.</p></div>
+  <div class="card"><h3>Investigate the drop in new customers</h3><p class="note">Check whether it reflects a real acquisition problem or just how this sample was assembled, and add marketing spend to value a new customer against what it costs to win one.</p></div>
+  <div class="card"><h3>Estimate customer lifetime value</h3><p class="note">Combine retention, order value and margin to value customers by segment and region, and to set a sensible ceiling on acquisition spend.</p></div>
+  <div class="card"><h3>Forecast demand for stock and cash</h3><p class="note">The Q4 peak is large and stable, so a seasonal forecast would guide inventory and cash planning, checked against a simple repeat-last-year baseline.</p></div>
 </div>
-<p class="sub" style="margin-top:14px"><b>Limits of this project:</b> the data is synthetic, profit excludes shipping, returns, marketing and overhead, and cohort and channel numbers come from about 4,100 customers, so small differences should not be over-read.</p>
+<p class="sub" style="margin-top:14px"><b>Limits of this project:</b> this is a public sample dataset, not live company data; it has no acquisition channel, shipping cost or returns, so profit is as supplied; and cohort figures rest on only 793 customers, so small differences should not be over-read.</p>
 
 <h2>Method &amp; data</h2>
 <div class="card method">
-  <p><b>Data.</b> Synthetic dataset of <span id="nl"></span> order lines generated with a fixed seed (<code>src/generate_data.py</code>) to mimic a real e-commerce business. No real company or customer data is used.</p>
-  <p><b>Metrics.</b> Cohort = quarter of a customer's first order. Revenue = units × list price × (1 − discount). Profit = revenue − units × unit cost (gross profit; excludes shipping, marketing and overhead). Repeat rate = customers with 2+ orders ÷ customers.</p>
+  <p><b>Data.</b> <i>Sample – Superstore</i>: 9,994 order lines, 5,009 orders and 793 customers, January 2014 to December 2017. It is a public sample dataset for a fictional US retailer, widely used for teaching analytics, and was obtained from a public GitHub copy whose totals match the published figures ($2.30M sales, $286k profit). Cleaning is documented in <code>src/prepare_data.py</code> (mixed date formats and a non-UTF-8 file).</p>
+  <p><b>Metrics.</b> Revenue = Sales (already net of discount). Profit is as supplied. Margin = profit ÷ revenue. Discount % = 1 − revenue ÷ list-price sales. Cohort = year of a customer's first order in the data.</p>
   <p><b>Stack.</b> Python (pandas) for analysis → <code>data/metrics.json</code> → this page (Chart.js). Source is in the <a href="https://github.com/masukundani-png/brightleaf-sales-analysis">GitHub repo</a>.</p>
-  <p><b>SQL.</b> The same analysis is written as 10 SQL queries (CTEs and window functions): <a href="https://github.com/masukundani-png/brightleaf-sales-analysis/blob/main/sql/queries.sql"><code>sql/queries.sql</code></a>. A script runs them and checks every result against the pandas output.</p>
+  <p><b>SQL.</b> The same analysis is written as 12 SQL queries (CTEs and window functions): <a href="https://github.com/masukundani-png/brightleaf-sales-analysis/blob/main/sql/queries.sql"><code>sql/queries.sql</code></a>. A script runs them and checks every result against the pandas output.</p>
 </div>
-<footer>Built as a portfolio project. All figures are from a fictional dataset.</footer>
+<footer>Built as a portfolio project using the public Sample – Superstore dataset. All figures describe a fictional retailer.</footer>
 </div>
 
 <script>
-const M = {"kpi": {"2024": {"revenue": 138257.0, "profit": 52123.0, "orders": 4012, "customers": 2067, "aov": 34.46, "margin": 37.7}, "2025": {"revenue": 177943.0, "profit": 68457.0, "orders": 5088, "customers": 2649, "aov": 34.97, "margin": 38.5}}, "monthly": [{"month": "2024-01", "revenue": 6742.0, "profit": 2544.0, "orders": 184}, {"month": "2024-02", "revenue": 6277.0, "profit": 2395.0, "orders": 177}, {"month": "2024-03", "revenue": 10575.0, "profit": 3973.0, "orders": 283}, {"month": "2024-04", "revenue": 9572.0, "profit": 3649.0, "orders": 290}, {"month": "2024-05", "revenue": 10899.0, "profit": 4280.0, "orders": 334}, {"month": "2024-06", "revenue": 10984.0, "profit": 4249.0, "orders": 320}, {"month": "2024-07", "revenue": 10228.0, "profit": 3835.0, "orders": 310}, {"month": "2024-08", "revenue": 11417.0, "profit": 4482.0, "orders": 336}, {"month": "2024-09", "revenue": 13254.0, "profit": 5094.0, "orders": 360}, {"month": "2024-10", "revenue": 15578.0, "profit": 6161.0, "orders": 429}, {"month": "2024-11", "revenue": 15711.0, "profit": 5451.0, "orders": 481}, {"month": "2024-12", "revenue": 17020.0, "profit": 6010.0, "orders": 508}, {"month": "2025-01", "revenue": 15074.0, "profit": 5958.0, "orders": 413}, {"month": "2025-02", "revenue": 13663.0, "profit": 5176.0, "orders": 387}, {"month": "2025-03", "revenue": 14650.0, "profit": 5824.0, "orders": 409}, {"month": "2025-04", "revenue": 15711.0, "profit": 6175.0, "orders": 440}, {"month": "2025-05", "revenue": 16469.0, "profit": 6479.0, "orders": 445}, {"month": "2025-06", "revenue": 14976.0, "profit": 5967.0, "orders": 423}, {"month": "2025-07", "revenue": 12714.0, "profit": 4821.0, "orders": 355}, {"month": "2025-08", "revenue": 14497.0, "profit": 5621.0, "orders": 400}, {"month": "2025-09", "revenue": 14497.0, "profit": 5647.0, "orders": 422}, {"month": "2025-10", "revenue": 14342.0, "profit": 5570.0, "orders": 421}, {"month": "2025-11", "revenue": 15561.0, "profit": 5605.0, "orders": 476}, {"month": "2025-12", "revenue": 15788.0, "profit": 5613.0, "orders": 497}], "category": [{"name": "Equipment", "revenue": 80898.0, "profit": 19034.0, "margin": 23.5, "discount": 10.5, "orders": 1351}, {"name": "Subscriptions", "revenue": 73654.0, "profit": 35788.0, "margin": 48.6, "discount": 8.1, "orders": 1068}, {"name": "Whole Bean", "revenue": 71946.0, "profit": 32439.0, "margin": 45.1, "discount": 8.2, "orders": 3517}, {"name": "Ground & Pods", "revenue": 55065.0, "profit": 19355.0, "margin": 35.1, "discount": 10.6, "orders": 2452}, {"name": "Merch & Gifts", "revenue": 34636.0, "profit": 13963.0, "margin": 40.3, "discount": 8.2, "orders": 712}], "channel": [{"name": "Organic Search", "revenue": 100899.0, "profit": 41187.0, "margin": 40.8, "discount": 5.2, "orders": 2813}, {"name": "Email", "revenue": 88978.0, "profit": 35110.0, "margin": 39.5, "discount": 7.0, "orders": 2454}, {"name": "Paid Social", "revenue": 67317.0, "profit": 21826.0, "margin": 32.4, "discount": 17.1, "orders": 2112}, {"name": "Marketplace", "revenue": 32319.0, "profit": 11898.0, "margin": 36.8, "discount": 11.3, "orders": 962}, {"name": "Referral", "revenue": 26686.0, "profit": 10558.0, "margin": 39.6, "discount": 6.3, "orders": 759}], "region": [{"name": "East", "y2024": 38639.0, "y2025": 49730.0, "yoy": 28.7}, {"name": "North", "y2024": 40767.0, "y2025": 59309.0, "yoy": 45.5}, {"name": "South", "y2024": 34873.0, "y2025": 48474.0, "yoy": 39.0}, {"name": "West", "y2024": 23978.0, "y2025": 20431.0, "yoy": -14.8}], "pareto": [{"pct_customers": 5, "pct_revenue": 19.0}, {"pct_customers": 10, "pct_revenue": 31.7}, {"pct_customers": 15, "pct_revenue": 41.7}, {"pct_customers": 20, "pct_revenue": 50.2}, {"pct_customers": 25, "pct_revenue": 57.3}, {"pct_customers": 30, "pct_revenue": 63.4}, {"pct_customers": 35, "pct_revenue": 68.8}, {"pct_customers": 40, "pct_revenue": 73.5}, {"pct_customers": 45, "pct_revenue": 77.7}, {"pct_customers": 50, "pct_revenue": 81.4}, {"pct_customers": 55, "pct_revenue": 84.8}, {"pct_customers": 60, "pct_revenue": 87.7}, {"pct_customers": 65, "pct_revenue": 90.3}, {"pct_customers": 70, "pct_revenue": 92.5}, {"pct_customers": 75, "pct_revenue": 94.3}, {"pct_customers": 80, "pct_revenue": 96.0}, {"pct_customers": 85, "pct_revenue": 97.4}, {"pct_customers": 90, "pct_revenue": 98.3}, {"pct_customers": 95, "pct_revenue": 99.2}, {"pct_customers": 100, "pct_revenue": 100.0}], "top20_share": 50.2, "repeat": {"Email": 67.7, "Marketplace": 50.7, "Organic Search": 64.3, "Paid Social": 40.9, "Referral": 63.4}, "repeat_overall": 56.3, "discount_bands": [{"band": "0\u20135%", "margin": 42.8, "share": 38.3}, {"band": "5\u201310%", "margin": 39.9, "share": 29.0}, {"band": "10\u201320%", "margin": 33.2, "share": 28.4}, {"band": "20%+", "margin": 17.8, "share": 4.3}], "q4_share": 29.7, "holiday_margin": {"Equipment": {"holiday": 14.5, "rest": 25.5}, "Ground & Pods": {"holiday": 27.3, "rest": 37.1}, "Merch & Gifts": {"holiday": 40.7, "rest": 40.2}, "Subscriptions": {"holiday": 48.3, "rest": 48.7}, "Whole Bean": {"holiday": 45.3, "rest": 45.0}}, "cohorts": [{"cohort": "2024Q1", "size": 474, "ret": [100.0, 41.4, 22.4, 11.4, 8.6, 3.6, 2.3, 1.9]}, {"cohort": "2024Q2", "size": 483, "ret": [100.0, 39.1, 23.8, 14.5, 10.6, 5.2, 2.9, null]}, {"cohort": "2024Q3", "size": 454, "ret": [100.0, 40.3, 22.5, 13.2, 7.7, 5.5, null, null]}, {"cohort": "2024Q4", "size": 656, "ret": [100.0, 38.7, 19.8, 13.7, 7.8, null, null, null]}, {"cohort": "2025Q1", "size": 431, "ret": [100.0, 36.4, 16.9, 8.6, null, null, null, null]}, {"cohort": "2025Q2", "size": 500, "ret": [100.0, 39.0, 21.8, null, null, null, null, null]}, {"cohort": "2025Q3", "size": 462, "ret": [100.0, 34.4, null, null, null, null, null, null]}, {"cohort": "2025Q4", "size": 652, "ret": [100.0, null, null, null, null, null, null, null]}], "cohort_avg": [100.0, 38.5, 21.2, 12.4, 8.6, 4.8, 2.6, 1.9], "opportunities": {"equipment_holiday_revenue": 14458.0, "equipment_profit_uplift": 1590.0, "paid_social_revenue": 67317.0, "paid_social_profit_uplift": 2827.0, "west_revenue_lost": 3547.0, "west_profit_at_risk": 1366.0}};
+const M = {"years": [2014, 2015, 2016, 2017], "kpi": {"2014": {"revenue": 484247.0, "profit": 49544.0, "orders": 969, "customers": 595, "aov": 499.74, "margin": 10.2}, "2015": {"revenue": 470533.0, "profit": 61619.0, "orders": 1038, "customers": 573, "aov": 453.31, "margin": 13.1}, "2016": {"revenue": 609206.0, "profit": 81795.0, "orders": 1315, "customers": 638, "aov": 463.27, "margin": 13.4}, "2017": {"revenue": 733215.0, "profit": 93439.0, "orders": 1687, "customers": 693, "aov": 434.63, "margin": 12.7}}, "kpi_all": {"revenue": 2297201.0, "profit": 286397.0, "orders": 5009, "customers": 793, "aov": 458.61, "margin": 12.5}, "monthly": [{"month": "2014-01", "revenue": 14237.0, "profit": 2450.0, "orders": 32}, {"month": "2014-02", "revenue": 4520.0, "profit": 862.0, "orders": 28}, {"month": "2014-03", "revenue": 55691.0, "profit": 499.0, "orders": 71}, {"month": "2014-04", "revenue": 28295.0, "profit": 3489.0, "orders": 66}, {"month": "2014-05", "revenue": 23648.0, "profit": 2739.0, "orders": 69}, {"month": "2014-06", "revenue": 34595.0, "profit": 4977.0, "orders": 66}, {"month": "2014-07", "revenue": 33946.0, "profit": -841.0, "orders": 65}, {"month": "2014-08", "revenue": 27909.0, "profit": 5318.0, "orders": 72}, {"month": "2014-09", "revenue": 81777.0, "profit": 8328.0, "orders": 130}, {"month": "2014-10", "revenue": 31453.0, "profit": 3448.0, "orders": 78}, {"month": "2014-11", "revenue": 78629.0, "profit": 9292.0, "orders": 151}, {"month": "2014-12", "revenue": 69546.0, "profit": 8984.0, "orders": 141}, {"month": "2015-01", "revenue": 18174.0, "profit": -3281.0, "orders": 29}, {"month": "2015-02", "revenue": 11951.0, "profit": 2814.0, "orders": 36}, {"month": "2015-03", "revenue": 38726.0, "profit": 9732.0, "orders": 79}, {"month": "2015-04", "revenue": 34195.0, "profit": 4187.0, "orders": 72}, {"month": "2015-05", "revenue": 30132.0, "profit": 4668.0, "orders": 74}, {"month": "2015-06", "revenue": 24797.0, "profit": 3336.0, "orders": 68}, {"month": "2015-07", "revenue": 28765.0, "profit": 3289.0, "orders": 66}, {"month": "2015-08", "revenue": 36898.0, "profit": 5356.0, "orders": 68}, {"month": "2015-09", "revenue": 64596.0, "profit": 8209.0, "orders": 140}, {"month": "2015-10", "revenue": 31405.0, "profit": 2817.0, "orders": 87}, {"month": "2015-11", "revenue": 75973.0, "profit": 12475.0, "orders": 158}, {"month": "2015-12", "revenue": 74920.0, "profit": 8017.0, "orders": 161}, {"month": "2016-01", "revenue": 18542.0, "profit": 2825.0, "orders": 48}, {"month": "2016-02", "revenue": 22979.0, "profit": 5005.0, "orders": 45}, {"month": "2016-03", "revenue": 51716.0, "profit": 3612.0, "orders": 86}, {"month": "2016-04", "revenue": 38750.0, "profit": 2978.0, "orders": 89}, {"month": "2016-05", "revenue": 56988.0, "profit": 8662.0, "orders": 108}, {"month": "2016-06", "revenue": 40345.0, "profit": 4750.0, "orders": 97}, {"month": "2016-07", "revenue": 39262.0, "profit": 4433.0, "orders": 96}, {"month": "2016-08", "revenue": 31115.0, "profit": 2062.0, "orders": 90}, {"month": "2016-09", "revenue": 73410.0, "profit": 9329.0, "orders": 192}, {"month": "2016-10", "revenue": 59688.0, "profit": 16243.0, "orders": 105}, {"month": "2016-11", "revenue": 79412.0, "profit": 4011.0, "orders": 183}, {"month": "2016-12", "revenue": 96999.0, "profit": 17885.0, "orders": 176}, {"month": "2017-01", "revenue": 43971.0, "profit": 7140.0, "orders": 69}, {"month": "2017-02", "revenue": 20301.0, "profit": 1614.0, "orders": 53}, {"month": "2017-03", "revenue": 58872.0, "profit": 14752.0, "orders": 118}, {"month": "2017-04", "revenue": 36522.0, "profit": 933.0, "orders": 116}, {"month": "2017-05", "revenue": 44261.0, "profit": 6343.0, "orders": 118}, {"month": "2017-06", "revenue": 52982.0, "profit": 8223.0, "orders": 133}, {"month": "2017-07", "revenue": 45264.0, "profit": 6953.0, "orders": 111}, {"month": "2017-08", "revenue": 63121.0, "profit": 9041.0, "orders": 111}, {"month": "2017-09", "revenue": 87867.0, "profit": 10992.0, "orders": 226}, {"month": "2017-10", "revenue": 77777.0, "profit": 9275.0, "orders": 147}, {"month": "2017-11", "revenue": 118448.0, "profit": 9690.0, "orders": 261}, {"month": "2017-12", "revenue": 83829.0, "profit": 8483.0, "orders": 224}], "q4_share": 38.2, "category": [{"name": "Technology", "revenue": 836154.0, "profit": 145455.0, "margin": 17.4, "discount": 19.5, "lines": 1847}, {"name": "Furniture", "revenue": 742000.0, "profit": 18451.0, "margin": 2.5, "discount": 20.0, "lines": 2121}, {"name": "Office Supplies", "revenue": 719047.0, "profit": 122491.0, "margin": 17.0, "discount": 20.0, "lines": 6026}], "subcategory": [{"name": "Tables", "revenue": 206966.0, "profit": -17725.0, "margin": -8.6, "discount": 25.5, "lines": 319}, {"name": "Bookcases", "revenue": 114880.0, "profit": -3473.0, "margin": -3.0, "discount": 22.5, "lines": 228}, {"name": "Supplies", "revenue": 46674.0, "profit": -1189.0, "margin": -2.5, "discount": 7.5, "lines": 190}, {"name": "Machines", "revenue": 189239.0, "profit": 3385.0, "margin": 1.8, "discount": 34.3, "lines": 115}, {"name": "Chairs", "revenue": 328449.0, "profit": 26590.0, "margin": 8.1, "discount": 16.6, "lines": 617}, {"name": "Storage", "revenue": 223844.0, "profit": 21279.0, "margin": 9.5, "discount": 6.9, "lines": 846}, {"name": "Phones", "revenue": 330007.0, "profit": 44516.0, "margin": 13.5, "discount": 16.6, "lines": 889}, {"name": "Furnishings", "revenue": 91705.0, "profit": 13059.0, "margin": 14.2, "discount": 14.8, "lines": 957}, {"name": "Binders", "revenue": 203413.0, "profit": 30222.0, "margin": 14.9, "discount": 38.7, "lines": 1523}, {"name": "Appliances", "revenue": 107532.0, "profit": 18138.0, "margin": 16.9, "discount": 15.3, "lines": 466}, {"name": "Art", "revenue": 27119.0, "profit": 6528.0, "margin": 24.1, "discount": 7.7, "lines": 796}, {"name": "Accessories", "revenue": 167380.0, "profit": 41937.0, "margin": 25.1, "discount": 6.8, "lines": 775}, {"name": "Fasteners", "revenue": 3024.0, "profit": 950.0, "margin": 31.4, "discount": 9.0, "lines": 217}, {"name": "Copiers", "revenue": 149528.0, "profit": 55618.0, "margin": 37.2, "discount": 14.5, "lines": 68}, {"name": "Envelopes", "revenue": 16476.0, "profit": 6964.0, "margin": 42.3, "discount": 8.2, "lines": 254}, {"name": "Paper", "revenue": 78479.0, "profit": 34054.0, "margin": 43.4, "discount": 7.5, "lines": 1370}, {"name": "Labels", "revenue": 12486.0, "profit": 5546.0, "margin": 44.4, "discount": 6.1, "lines": 364}], "segment": [{"name": "Consumer", "revenue": 1161401.0, "profit": 134119.0, "margin": 11.5, "discount": 20.3, "lines": 5191}, {"name": "Corporate", "revenue": 706146.0, "profit": 91979.0, "margin": 13.0, "discount": 18.3, "lines": 3020}, {"name": "Home Office", "revenue": 429653.0, "profit": 60299.0, "margin": 14.0, "discount": 20.9, "lines": 1783}], "region": [{"name": "West", "revenue": 725458.0, "profit": 108418.0, "margin": 14.9, "discount": 15.6, "yoy": 33.4}, {"name": "East", "revenue": 678781.0, "profit": 91523.0, "margin": 13.5, "discount": 19.5, "yoy": 17.9}, {"name": "Central", "revenue": 501240.0, "profit": 39706.0, "margin": 7.9, "discount": 24.6, "yoy": -0.2}, {"name": "South", "revenue": 391722.0, "profit": 46749.0, "margin": 11.9, "discount": 21.3, "yoy": 31.3}], "discount_bands": [{"band": "None", "margin": 29.5, "profit": 320988.0, "lines": 4798, "share": 47.4}, {"band": "1\u201310%", "margin": 16.6, "profit": 9029.0, "lines": 94, "share": 2.4}, {"band": "11\u201320%", "margin": 11.6, "profit": 91756.0, "lines": 3709, "share": 34.5}, {"band": "21\u201340%", "margin": -15.3, "profit": -35817.0, "lines": 460, "share": 10.2}, {"band": "Over 40%", "margin": -77.4, "profit": -99559.0, "lines": 933, "share": 5.6}], "over20": {"lines": 1393, "line_share": 13.9, "revenue": 362770.0, "profit": -135376.0, "margin": -37.3}, "loss_lines": {"share": 18.7, "profit": -156131.0}, "pareto": [{"pct_customers": 5, "pct_revenue": 18.7}, {"pct_customers": 10, "pct_revenue": 30.6}, {"pct_customers": 15, "pct_revenue": 39.9}, {"pct_customers": 20, "pct_revenue": 48.0}, {"pct_customers": 25, "pct_revenue": 55.0}, {"pct_customers": 30, "pct_revenue": 60.9}, {"pct_customers": 35, "pct_revenue": 66.4}, {"pct_customers": 40, "pct_revenue": 71.5}, {"pct_customers": 45, "pct_revenue": 75.9}, {"pct_customers": 50, "pct_revenue": 80.1}, {"pct_customers": 55, "pct_revenue": 83.8}, {"pct_customers": 60, "pct_revenue": 87.0}, {"pct_customers": 65, "pct_revenue": 89.9}, {"pct_customers": 70, "pct_revenue": 92.4}, {"pct_customers": 75, "pct_revenue": 94.5}, {"pct_customers": 80, "pct_revenue": 96.3}, {"pct_customers": 85, "pct_revenue": 97.9}, {"pct_customers": 90, "pct_revenue": 99.0}, {"pct_customers": 95, "pct_revenue": 99.7}, {"pct_customers": 100, "pct_revenue": 100.0}], "top20_share": 48.0, "orders_per_customer": 6.3, "repeat_overall": 98.5, "cohorts": [{"cohort": "2014", "size": 595, "ret": [100.0, 73.4, 81.5, 86.9]}, {"cohort": "2015", "size": 136, "ret": [100.0, 75.0, 88.2, null]}, {"cohort": "2016", "size": 51, "ret": [100.0, 88.2, null, null]}, {"cohort": "2017", "size": 11, "ret": [100.0, null, null, null]}], "cohort_avg": [100.0, 74.6, 82.7, 86.9], "opportunities": {"over20_loss": 135376.0, "loss_subcats": [{"name": "Tables", "profit": -17725.0, "margin": -8.6}, {"name": "Bookcases", "profit": -3473.0, "margin": -3.0}, {"name": "Supplies", "profit": -1189.0, "margin": -2.5}], "loss_subcat_total": 22387.0, "central_revenue": 501240.0, "central_margin": 7.9, "rest_margin": 13.7, "central_uplift": 14626.0, "total_profit": 286397.0}};
 const $ = id => document.getElementById(id);
-const usd = n => '$' + Math.round(n).toLocaleString('en-US');
-const k = n => '$' + (n/1000).toFixed(n>=100000?0:1) + 'k';
+const usd = n => (n<0?'-':'') + '$' + Math.round(Math.abs(n)).toLocaleString('en-US');
+const k = n => (n<0?'-':'') + '$' + (Math.abs(n)/1000).toFixed(Math.abs(n)>=100000?0:1) + 'k';
 const BR='#7a4b2a', TAN='#d9a05b', RED='#b3402e', GRN='#2f7d4f', GREY='#c9bfb2';
 Chart.defaults.font.family = 'system-ui,sans-serif'; Chart.defaults.color = '#6b7280';
 Chart.defaults.maintainAspectRatio = false; Chart.defaults.plugins.legend.labels.boxWidth = 12;
 const grid = {color:'#eee8df'};
+const Y = M.years, L = String(Y[Y.length-1]), P = String(Y[Y.length-2]);
 
 // KPIs
-const a=M.kpi['2024'], b=M.kpi['2025'], ch=(x,y)=>((y/x-1)*100);
-const card=(l,v,d,inv)=>`<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d ${d>=0?'up':'down'}">${d>=0?'▲':'▼'} ${Math.abs(d).toFixed(1)}${inv} vs 2024</div></div>`;
-$('kpis').innerHTML = card('Revenue 2025',usd(b.revenue),ch(a.revenue,b.revenue),'%') + card('Gross profit 2025',usd(b.profit),ch(a.profit,b.profit),'%')
-  + card('Orders 2025',b.orders.toLocaleString(),ch(a.orders,b.orders),'%') + card('Avg order value','$'+b.aov.toFixed(2),ch(a.aov,b.aov),'%')
-  + card('Gross margin',b.margin+'%',b.margin-a.margin,' pts');
-$('g').textContent = '+'+ch(a.revenue,b.revenue).toFixed(0)+'% year over year';
+const a=M.kpi[P], b=M.kpi[L], ch=(x,y)=>((y/x-1)*100);
+const card=(l,v,d,u)=>`<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d ${d>=0?'up':'down'}">${d>=0?'▲':'▼'} ${Math.abs(d).toFixed(1)}${u} vs ${P}</div></div>`;
+$('kpis').innerHTML = card('Revenue '+L,usd(b.revenue),ch(a.revenue,b.revenue),'%') + card('Profit '+L,usd(b.profit),ch(a.profit,b.profit),'%')
+  + card('Orders '+L,b.orders.toLocaleString(),ch(a.orders,b.orders),'%') + card('Avg order value','$'+b.aov.toFixed(2),ch(a.aov,b.aov),'%')
+  + card('Profit margin',b.margin+'%',b.margin-a.margin,' pts');
+$('g').textContent = ch(a.revenue,b.revenue).toFixed(0)+'%'; $('m').textContent = M.kpi_all.margin.toFixed(0)+'%';
 $('q4').textContent = M.q4_share+'%';
 
 // Monthly
@@ -163,35 +164,34 @@ $('mt').onclick = e => { if(e.target.dataset.k){ [...$('mt').children].forEach(x
 // Category
 const cat = M.category;
 new Chart($('cCat'),{data:{labels:cat.map(x=>x.name),datasets:[
-  {type:'bar',label:'Revenue',data:cat.map(x=>x.revenue),backgroundColor:cat.map(x=>x.name==='Equipment'?TAN:BR),yAxisID:'y',borderRadius:4,order:2},
+  {type:'bar',label:'Revenue',data:cat.map(x=>x.revenue),backgroundColor:cat.map(x=>x.name==='Furniture'?TAN:BR),yAxisID:'y',borderRadius:4,order:2},
   {type:'line',label:'Margin %',data:cat.map(x=>x.margin),borderColor:RED,backgroundColor:RED,yAxisID:'y1',pointRadius:5,tension:0,order:1}]},
-  options:{scales:{x:{grid:{display:false}},y:{grid,ticks:{callback:k}},y1:{position:'right',grid:{display:false},min:0,max:60,ticks:{callback:v=>v+'%'}}}}});
-$('eqm').textContent = cat.find(x=>x.name==='Equipment').margin+'%';
+  options:{scales:{x:{grid:{display:false}},y:{grid,ticks:{callback:k}},y1:{position:'right',grid:{display:false},min:0,max:25,ticks:{callback:v=>v+'%'}}}}});
+$('fm').textContent = cat.find(x=>x.name==='Furniture').margin+'%';
 
-// Channel
-const chn = M.channel;
-new Chart($('cChan'),{type:'bar',data:{labels:chn.map(x=>x.name),datasets:[
-  {label:'Gross margin %',data:chn.map(x=>x.margin),backgroundColor:chn.map(x=>x.name==='Paid Social'?RED:BR),borderRadius:4},
-  {label:'Repeat rate %',data:chn.map(x=>M.repeat[x.name]),backgroundColor:TAN,borderRadius:4}]},
-  options:{scales:{x:{grid:{display:false}},y:{grid,ticks:{callback:v=>v+'%'},beginAtZero:true}}}});
-const ps = chn.find(x=>x.name==='Paid Social');
-$('psm').textContent = ps.margin+'%'; $('psr').textContent = M.repeat['Paid Social']+'%';
+// Sub-category
+const sc = M.subcategory;
+new Chart($('cSub'),{type:'bar',data:{labels:sc.map(x=>x.name),datasets:[{data:sc.map(x=>x.margin),backgroundColor:sc.map(x=>x.margin<0?RED:BR),borderRadius:3}]},
+  options:{indexAxis:'y',plugins:{legend:{display:false},tooltip:{callbacks:{afterLabel:c=>usd(sc[c.dataIndex].profit)+' profit on '+usd(sc[c.dataIndex].revenue)}}},scales:{x:{grid,ticks:{callback:v=>v+'%'}},y:{grid:{display:false}}}}});
+const tb = sc.find(x=>x.name==='Tables'); $('tm').textContent = tb.margin+'%'; $('tp').textContent = usd(tb.profit);
 
 // Discount bands
-new Chart($('cDisc'),{type:'bar',data:{labels:M.discount_bands.map(x=>x.band),datasets:[{label:'Gross margin %',data:M.discount_bands.map(x=>x.margin),backgroundColor:[GRN,BR,TAN,RED],borderRadius:4}]},
-  options:{plugins:{legend:{display:false},tooltip:{callbacks:{afterLabel:c=>M.discount_bands[c.dataIndex].share+'% of revenue'}}},scales:{x:{grid:{display:false},title:{display:true,text:'Discount applied'}},y:{grid,ticks:{callback:v=>v+'%'},beginAtZero:true}}}});
-
-// Holiday
-const hm = M.holiday_margin, hn = Object.keys(hm);
-new Chart($('cHol'),{type:'bar',data:{labels:hn,datasets:[{label:'Rest of year',data:hn.map(n=>hm[n].rest),backgroundColor:BR,borderRadius:4},{label:'Nov–Dec',data:hn.map(n=>hm[n].holiday),backgroundColor:TAN,borderRadius:4}]},
-  options:{scales:{x:{grid:{display:false}},y:{grid,ticks:{callback:v=>v+'%'},beginAtZero:true}}}});
-$('eqr').textContent = hm.Equipment.rest+'%'; $('eqh').textContent = hm.Equipment.holiday+'%';
+const db = M.discount_bands, dcol = db.map(x=>x.margin<0?RED:(x.margin>25?GRN:BR));
+new Chart($('cDisc'),{type:'bar',data:{labels:db.map(x=>x.band),datasets:[{data:db.map(x=>x.margin),backgroundColor:dcol,borderRadius:4}]},
+  options:{plugins:{legend:{display:false},tooltip:{callbacks:{afterLabel:c=>db[c.dataIndex].lines.toLocaleString()+' order lines, '+db[c.dataIndex].share+'% of revenue'}}},scales:{x:{grid:{display:false},title:{display:true,text:'Discount applied'}},y:{grid,ticks:{callback:v=>v+'%'}}}}});
+new Chart($('cDiscP'),{type:'bar',data:{labels:db.map(x=>x.band),datasets:[{data:db.map(x=>x.profit),backgroundColor:dcol,borderRadius:4}]},
+  options:{plugins:{legend:{display:false}},scales:{x:{grid:{display:false},title:{display:true,text:'Discount applied'}},y:{grid,ticks:{callback:k}}}}});
+$('o20s').textContent = M.over20.line_share+'%'; $('o20p').textContent = usd(-M.over20.profit);
+$('o20u').textContent = Math.round(-M.over20.profit/M.kpi_all.profit*100)+'%';
 
 // Region
-const rg = [...M.region].sort((x,y)=>y.yoy-x.yoy);
-new Chart($('cReg'),{type:'bar',data:{labels:rg.map(x=>x.name),datasets:[{data:rg.map(x=>x.yoy),backgroundColor:rg.map(x=>x.yoy<0?RED:BR),borderRadius:4}]},
-  options:{plugins:{legend:{display:false},tooltip:{callbacks:{afterLabel:c=>usd(rg[c.dataIndex].y2024)+' → '+usd(rg[c.dataIndex].y2025)}}},scales:{x:{grid:{display:false}},y:{grid,ticks:{callback:v=>v+'%'}}}}});
-$('wy').textContent = M.region.find(x=>x.name==='West').yoy+'% YoY';
+const rg = M.region;
+new Chart($('cReg'),{type:'bar',data:{labels:rg.map(x=>x.name),datasets:[
+  {label:'Profit margin %',data:rg.map(x=>x.margin),backgroundColor:rg.map(x=>x.name==='Central'?RED:BR),borderRadius:4},
+  {label:'Revenue growth '+L+' %',data:rg.map(x=>x.yoy),backgroundColor:TAN,borderRadius:4}]},
+  options:{scales:{x:{grid:{display:false}},y:{grid,ticks:{callback:v=>v+'%'}}}}});
+const ce = rg.find(x=>x.name==='Central'), we = rg.find(x=>x.name==='West');
+$('cm').textContent = ce.margin+'%'; $('cy').textContent = ce.yoy+'%'; $('cd').textContent = ce.discount+'%'; $('wd').textContent = we.discount+'%';
 
 // Pareto
 const pa = [{pct_customers:0,pct_revenue:0},...M.pareto];
@@ -199,28 +199,27 @@ new Chart($('cPar'),{type:'line',data:{labels:pa.map(x=>x.pct_customers+'%'),dat
   {label:'Actual',data:pa.map(x=>x.pct_revenue),borderColor:BR,backgroundColor:'rgba(122,75,42,.12)',fill:true,pointRadius:2,tension:.2},
   {label:'Equal distribution',data:pa.map(x=>x.pct_customers),borderColor:GREY,borderDash:[5,4],pointRadius:0}]},
   options:{scales:{x:{grid:{display:false},title:{display:true,text:'Customers (ranked by spend)'}},y:{grid,ticks:{callback:v=>v+'%'},max:100}}}});
-$('t20').textContent = M.top20_share+'%'; $('rr').textContent = M.repeat_overall+'%';
+$('t20').textContent = M.top20_share+'%'; $('opc').textContent = M.orders_per_customer;
 
 // Cohort heatmap
-const ages=[...Array(8).keys()];
+const ages=[...Array(Y.length).keys()];
 const shade=v=>{const t=Math.min(v,100)/100, a=Math.pow(t,.55);return `background:rgba(122,75,42,${(0.08+a*0.92).toFixed(2)});color:${a>.5?'#fff':'#1f2328'}`};
-$('heat').innerHTML='<tr><th>Cohort</th><th>Customers</th>'+ages.map(a=>`<th>${a?'Q+'+a:'Q0'}</th>`).join('')+'</tr>'
+$('heat').innerHTML='<tr><th>First year</th><th>Customers</th>'+ages.map(a=>`<th>${a?'Year +'+a:'Year 0'}</th>`).join('')+'</tr>'
  + M.cohorts.map(c=>`<tr><td class="h">${c.cohort}</td><td>${c.size}</td>`+c.ret.map(v=>v===null?'<td class="e"></td>':`<td class="c" style="${shade(v)}">${v.toFixed(0)}%</td>`).join('')+'</tr>').join('')
  + '<tr class="avg"><td class="h">Average</td><td></td>'+M.cohort_avg.map(v=>`<td>${v.toFixed(0)}%</td>`).join('')+'</tr>';
-$('r1').textContent=M.cohort_avg[1].toFixed(0)+'%'; $('r4').textContent=M.cohort_avg[4].toFixed(0)+'%';
-$('c24').textContent=M.cohorts[0].ret[1].toFixed(0)+'%'; $('c25').textContent=M.cohorts[6].ret[1].toFixed(0)+'%';
+const cs = y => M.cohorts.find(c=>c.cohort===String(y)).size;
+$('r1').textContent=M.cohort_avg[1].toFixed(0)+'%'; $('rep').textContent=M.repeat_overall.toFixed(0)+'%';
+$('n15').textContent=cs(2015); $('n16').textContent=cs(2016); $('n17').textContent=cs(2017);
 
 // Recommendations
-const o = M.opportunities;
+const o = M.opportunities, tablesDisc = M.subcategory.find(x=>x.name==='Tables').discount;
 const recs = [
- ['Re-balance Paid Social spend toward Email and Referral',`Paid Social brings ${usd(o.paid_social_revenue)} of revenue at ${ps.margin}% margin with a ${M.repeat['Paid Social']}% repeat rate, versus ${M.repeat['Email']}% for Email. Tighten offers and put first-order customers into an email nurture flow.`,`Est. +${usd(o.paid_social_profit_uplift)} profit from closing half the margin gap to other channels`],
- ['Cap holiday Equipment discounts and bundle instead',`Holiday promotions pushed Equipment margin from ${hm.Equipment.rest}% to ${hm.Equipment.holiday}% on ${usd(o.equipment_holiday_revenue)} of Nov–Dec revenue. Replace blanket markdowns with bundles (grinder + beans) that protect price.`,`Est. +${usd(o.equipment_profit_uplift)} profit if margin held at the year-round level`],
- ['Run a root-cause review of the West region',`West revenue fell ${usd(o.west_revenue_lost)} (${M.region.find(x=>x.name==='West').yoy}%) while every other region grew. Check fulfilment times, local competitors and channel mix before spending to win it back.`,`Est. ${usd(o.west_profit_at_risk)} gross profit at risk annually`],
- ['Fix the first 90 days after a first order',`Only ${M.cohort_avg[1].toFixed(0)}% of new customers reorder in the next quarter and the rate has slipped for recent cohorts. A post-purchase email flow with a timed reorder reminder and a subscription offer targets the biggest drop-off in the funnel.`,'Strategic: every +1 pt of Q+1 retention adds ~'+Math.round(M.kpi['2025'].customers*0.01)+' returning customers a year'],
- ['Protect and grow the top-customer base',`The top 20% of customers drive ${M.top20_share}% of revenue. A loyalty tier and subscription upsell (${cat.find(x=>x.name==='Subscriptions').margin}% margin, highest of any category) would deepen the relationship with the people who matter most.`,'Strategic: lifts margin mix and repeat rate'],
+ ['Stop discounting beyond 20%',`${M.over20.lines.toLocaleString()} order lines (${M.over20.line_share}% of lines) were discounted by more than 20% and together lost ${usd(o.over20_loss)}, a ${M.over20.margin}% margin. Cap discounts at 20% and require sign-off above it.`,`Est. up to +${usd(o.over20_loss)} profit (about +${Math.round(o.over20_loss/o.total_profit*100)}%) if those lines broke even, before any lost volume`],
+ ['Fix pricing on Tables, Bookcases and Supplies',`These three sub-categories lose ${usd(o.loss_subcat_total)} between them. Tables alone lose ${usd(-M.subcategory.find(x=>x.name==='Tables').profit)} on average discounts of ${tablesDisc}%. Reprice, cut the discounting, or drop the weakest products.`,`Est. +${usd(o.loss_subcat_total)} profit if they broke even`],
+ ['Close half the margin gap in the Central region',`Central earns ${o.central_margin}% on ${usd(o.central_revenue)} of revenue, against ${o.rest_margin}% elsewhere, and discounts most heavily. Review its discount rules and product mix before adding spend.`,`Est. +${usd(o.central_uplift)} profit from closing half the gap`],
+ ['Rebuild customer acquisition',`Growth is coming from existing customers: new customers fell from ${cs(2015)} (2015) to ${cs(2016)} (2016) and ${cs(2017)} (2017), while the top 20% of customers already provide ${M.top20_share}% of revenue. Put a repeatable acquisition channel in place and protect the best accounts with a loyalty offer.`,'Strategic: reduces dependence on a shrinking customer base'],
 ];
 $('recs').innerHTML = recs.map(r=>`<div class="rec"><h3>${r[0]}</h3><p>${r[1]}</p><span class="tag">${r[2]}</span></div>`).join('');
-$('nl').textContent = M.monthly.reduce((s,x)=>s+x.orders,0).toLocaleString();
 </script>
 </body>
 </html>

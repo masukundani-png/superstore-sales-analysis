@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Brightleaf Coffee Co. — Sales &amp; Profitability Analysis</title>
-<meta name="claude:search" content="A business analysis case study of a fictional online coffee retailer, covering two years of sales. Interactive charts show revenue trends, category and channel profitability, regional performance, customer concentration and discount impact, followed by sized recommendations. Looks like a clean analytics report or dashboard. Also called a portfolio data-analysis project.">
+<title>Superstore Sales &amp; Profitability Analysis</title>
+<meta name="claude:search" content="A business analysis case study on four years of orders from the public Sample Superstore retail dataset. Interactive charts show revenue trends, category and sub-category profitability, discount impact, regional performance, customer concentration and cohort retention, followed by sized recommendations. Looks like a clean analytics report or dashboard. Also called a portfolio data-analysis project.">
 <script>/*CHARTJS*/</script>
 <style>
 :root{--bg:#faf8f5;--card:#fff;--ink:#1f2328;--mute:#6b7280;--line:#e7e2da;--brand:#7a4b2a;--c1:#7a4b2a;--c2:#d9a05b;--good:#2f7d4f;--bad:#b3402e;--r:12px}
@@ -22,7 +22,7 @@ h2{font-size:22px;margin:44px 0 6px;letter-spacing:-.01em}
 .sub{color:var(--mute);margin:0 0 16px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:16px}
 .card h3{margin:0 0 2px;font-size:16px}.card p.note{margin:0 0 10px;color:var(--mute);font-size:13.5px}
-.chart{position:relative;height:290px}
+.chart{position:relative;height:290px}.chart.tall{height:430px}
 .insight{border-left:4px solid var(--c2);background:#fff7ea;border-radius:8px;padding:10px 14px;margin-top:12px;font-size:14.5px}
 .toggle{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:8px}
 .toggle button{border:0;background:#fff;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer;color:var(--mute)}
@@ -45,94 +45,95 @@ a{color:var(--brand)}
 <div class="wrap">
 <header>
   <div class="eyebrow">Business analysis case study</div>
-  <h1>Where is Brightleaf Coffee making — and losing — money?</h1>
-  <p class="lede">Two years of order data (2024–2025) for a fictional online coffee retailer, analysed to find what drives profit and where margin leaks. Revenue grew <b id="g"></b>, but growth hides three problems worth fixing. The analysis is in <a href="https://github.com/masukundani-png/brightleaf-sales-analysis/blob/main/sql/queries.sql">SQL</a> and Python, with the <a href="https://github.com/masukundani-png/brightleaf-sales-analysis">code on GitHub</a>.</p>
+  <h1>Where does Superstore make — and lose — money?</h1>
+  <p class="lede">Four years of orders (2014–2017) from <b>Sample – Superstore</b>, a widely used public retail dataset about a fictional US office-supplies retailer. Revenue grew <b id="g"></b> in 2017, but only about <b id="m"></b> of it is profit, and three problems explain why. The analysis is in <a href="https://github.com/masukundani-png/brightleaf-sales-analysis/blob/main/sql/queries.sql">SQL</a> and Python, with the <a href="https://github.com/masukundani-png/brightleaf-sales-analysis">code on GitHub</a>.</p>
 </header>
 
 <section class="kpis" id="kpis"></section>
 
 <h2>1. Growth and seasonality</h2>
-<p class="sub">Revenue and profit by month. Q4 delivers <b id="q4"></b> of two-year revenue.</p>
+<p class="sub">Revenue and profit by month. Q4 (Oct–Dec) delivers <b id="q4"></b> of four-year revenue.</p>
 <div class="card">
   <div class="toggle" id="mt"><button class="on" data-k="revenue">Revenue</button><button data-k="profit">Profit</button><button data-k="orders">Orders</button></div>
   <div class="chart"><canvas id="cMonthly"></canvas></div>
 </div>
 
-<h2>2. Profitability by category and channel</h2>
-<p class="sub">Revenue is not profit: the biggest category is also the least profitable.</p>
+<h2>2. Profitability by category</h2>
+<p class="sub">Revenue is not profit: Furniture is almost as big as Technology but earns a sliver of the profit.</p>
 <div class="grid">
-  <div class="card"><h3>Category: revenue vs. gross margin</h3><p class="note">Bars = revenue ($), line = margin (%)</p><div class="chart"><canvas id="cCat"></canvas></div>
-    <div class="insight"><b>Equipment</b> is the #1 category by revenue but earns only <b id="eqm"></b> margin, half that of Subscriptions.</div></div>
-  <div class="card"><h3>Channel: margin vs. repeat-purchase rate</h3><p class="note">Share of customers who ordered more than once, and gross margin</p><div class="chart"><canvas id="cChan"></canvas></div>
-    <div class="insight"><b>Paid Social</b> is the weakest channel on both measures: <b id="psm"></b> margin and only <b id="psr"></b> repeat rate, driven by ~17% average discounting.</div></div>
+  <div class="card"><h3>Category: revenue vs. profit margin</h3><p class="note">Bars = revenue ($), line = margin (%)</p><div class="chart"><canvas id="cCat"></canvas></div>
+    <div class="insight"><b>Furniture</b> earns a <b id="fm"></b> margin against about 17% for Technology and Office Supplies, despite similar revenue.</div></div>
+  <div class="card"><h3>Sub-category margin</h3><p class="note">Profit as % of revenue; red = loss-making</p><div class="chart tall"><canvas id="cSub"></canvas></div>
+    <div class="insight"><b>Tables</b> lose money overall (<b id="tm"></b> margin, <b id="tp"></b> in total), and so do Bookcases and Supplies.</div></div>
 </div>
 
 <h2>3. Discounting</h2>
-<p class="sub">Promotions buy volume, but deep discounts cost real margin.</p>
+<p class="sub">The clearest driver of lost profit in this data: deep discounts turn good lines into loss-makers.</p>
 <div class="grid">
-  <div class="card"><h3>Margin by discount depth</h3><p class="note">Gross margin on order lines in each discount band</p><div class="chart"><canvas id="cDisc"></canvas></div></div>
-  <div class="card"><h3>Holiday (Nov–Dec) vs. rest-of-year margin</h3><p class="note">Gross margin by category</p><div class="chart"><canvas id="cHol"></canvas></div>
-    <div class="insight">Holiday promotions cut <b>Equipment</b> margin from <b id="eqr"></b> to <b id="eqh"></b>.</div></div>
+  <div class="card"><h3>Margin by discount depth</h3><p class="note">Profit margin on order lines in each band</p><div class="chart"><canvas id="cDisc"></canvas></div></div>
+  <div class="card"><h3>Total profit by discount depth</h3><p class="note">Profit ($) earned or lost in each band</p><div class="chart"><canvas id="cDiscP"></canvas></div>
+    <div class="insight">Lines discounted over 20% are just <b id="o20s"></b> of order lines but lose <b id="o20p"></b> in total. Without them, profit would be nearly <b id="o20u"></b> higher.</div></div>
 </div>
 
 <h2>4. Regions and customers</h2>
 <div class="grid">
-  <div class="card"><h3>Revenue growth by region, 2025 vs. 2024</h3><p class="note">Year-over-year change (%)</p><div class="chart"><canvas id="cReg"></canvas></div>
-    <div class="insight"><b>West</b> is the only region shrinking (<b id="wy"></b>) while the other three grow 29–46%.</div></div>
+  <div class="card"><h3>Region: margin and 2017 growth</h3><p class="note">Profit margin (%) and revenue growth, 2017 vs. 2016 (%)</p><div class="chart"><canvas id="cReg"></canvas></div>
+    <div class="insight"><b>Central</b> has the lowest margin (<b id="cm"></b>) and flat revenue (<b id="cy"></b>) while other regions grew 18–33%. It discounts <b id="cd"></b> on average versus <b id="wd"></b> in the West.</div></div>
   <div class="card"><h3>Customer concentration</h3><p class="note">Cumulative share of revenue vs. share of customers</p><div class="chart"><canvas id="cPar"></canvas></div>
-    <div class="insight">The top 20% of customers generate <b id="t20"></b> of revenue; overall repeat rate is <b id="rr"></b>.</div></div>
+    <div class="insight">The top 20% of customers generate <b id="t20"></b> of revenue. Customers place <b id="opc"></b> orders on average.</div></div>
 </div>
 
 <h2>5. Customer retention</h2>
-<p class="sub">Quarterly acquisition cohorts: the share of each cohort that placed an order in each later quarter.</p>
+<p class="sub">Annual cohorts: the share of customers first seen in each year who ordered again in later years.</p>
 <div class="card">
   <div class="heat-wrap"><table class="heat" id="heat"></table></div>
-  <div class="insight">Only <b id="r1"></b> of new customers order again in the next quarter, and <b id="r4"></b> are still buying a year later. The first-quarter return rate has slipped from <b id="c24"></b> (2024Q1 cohort) to <b id="c25"></b> (2025Q3), so early follow-up matters.</div>
+  <div class="insight">About <b id="r1"></b> of customers order again the year after they are first seen, and <b id="rep"></b> have ordered more than once, so this is a loyal, repeat-purchase customer base. The worry is the top of the funnel: new customers fell from <b id="n15"></b> in 2015 to <b id="n16"></b> in 2016 and <b id="n17"></b> in 2017. The 2014 row includes every customer already active when the data begins.</div>
 </div>
 
 <h2>6. Recommendations</h2>
-<p class="sub">Ranked by estimated profit impact. Estimates are simple what-ifs on historical data, not forecasts.</p>
+<p class="sub">Ranked by estimated profit impact. Estimates are simple what-ifs on historical data (they ignore lost volume), not forecasts.</p>
 <div class="recs" id="recs"></div>
 
 <h2>7. What I'd do next</h2>
-<p class="sub">The analysis answers "where does margin leak?". These are the follow-ups I would run before committing budget, and the limits of what this data can show.</p>
+<p class="sub">The analysis answers "where does margin leak?". These are the follow-ups I would run before committing to changes, and the limits of what this data can show.</p>
 <div class="grid next">
-  <div class="card"><h3>Test the fixes, don't just assume them</h3><p class="note">The profit estimates are what-ifs on past data. I would A/B test a capped Equipment holiday discount and a post-purchase email flow, with a control group, and measure the effect on margin and Q+1 retention.</p></div>
-  <div class="card"><h3>Add acquisition cost</h3><p class="note">Channel margin here is gross margin only. With ad spend per channel I could report profit after acquisition cost, which would likely make Paid Social look worse, and show whether Email and Referral can absorb more investment.</p></div>
-  <div class="card"><h3>Measure whether discounts pay off</h3><p class="note">The data shows what discounts cost in margin, but not the extra volume they bring. Comparing discounted and undiscounted weeks for the same products would estimate price sensitivity and the break-even discount.</p></div>
-  <div class="card"><h3>Find out why West is shrinking</h3><p class="note">Order data cannot explain it. I would add delivery times, stock-outs, returns and local competitor pricing, and check whether lost customers were from a specific channel or cohort.</p></div>
-  <div class="card"><h3>Estimate customer lifetime value</h3><p class="note">Combine cohort retention with order value and margin to value a new customer by channel. That would set a defensible ceiling on what to spend to acquire one.</p></div>
-  <div class="card"><h3>Forecast demand for stock and cash</h3><p class="note">A seasonal forecast built on the strong Q4 peak would guide inventory and cash planning, with a forecast range and a check against a simple repeat-last-year baseline.</p></div>
+  <div class="card"><h3>Test the discount cap, don't just assume it</h3><p class="note">Removing deep discounts would also lose some sales. I would trial a 20% cap in selected regions or products with a control group, and measure the net effect on profit.</p></div>
+  <div class="card"><h3>Measure whether discounts pay off</h3><p class="note">The data shows what discounts cost in margin, not the extra volume they bring. Comparing discounted and undiscounted periods for the same products would estimate price sensitivity and a break-even discount.</p></div>
+  <div class="card"><h3>Find out why Central lags</h3><p class="note">Order data cannot explain it. I would drill down by state and product, and add shipping cost, returns and local competitor pricing, to separate discounting from product mix and logistics.</p></div>
+  <div class="card"><h3>Investigate the drop in new customers</h3><p class="note">Check whether it reflects a real acquisition problem or just how this sample was assembled, and add marketing spend to value a new customer against what it costs to win one.</p></div>
+  <div class="card"><h3>Estimate customer lifetime value</h3><p class="note">Combine retention, order value and margin to value customers by segment and region, and to set a sensible ceiling on acquisition spend.</p></div>
+  <div class="card"><h3>Forecast demand for stock and cash</h3><p class="note">The Q4 peak is large and stable, so a seasonal forecast would guide inventory and cash planning, checked against a simple repeat-last-year baseline.</p></div>
 </div>
-<p class="sub" style="margin-top:14px"><b>Limits of this project:</b> the data is synthetic, profit excludes shipping, returns, marketing and overhead, and cohort and channel numbers come from about 4,100 customers, so small differences should not be over-read.</p>
+<p class="sub" style="margin-top:14px"><b>Limits of this project:</b> this is a public sample dataset, not live company data; it has no acquisition channel, shipping cost or returns, so profit is as supplied; and cohort figures rest on only 793 customers, so small differences should not be over-read.</p>
 
 <h2>Method &amp; data</h2>
 <div class="card method">
-  <p><b>Data.</b> Synthetic dataset of <span id="nl"></span> order lines generated with a fixed seed (<code>src/generate_data.py</code>) to mimic a real e-commerce business. No real company or customer data is used.</p>
-  <p><b>Metrics.</b> Cohort = quarter of a customer's first order. Revenue = units × list price × (1 − discount). Profit = revenue − units × unit cost (gross profit; excludes shipping, marketing and overhead). Repeat rate = customers with 2+ orders ÷ customers.</p>
+  <p><b>Data.</b> <i>Sample – Superstore</i>: 9,994 order lines, 5,009 orders and 793 customers, January 2014 to December 2017. It is a public sample dataset for a fictional US retailer, widely used for teaching analytics, and was obtained from a public GitHub copy whose totals match the published figures ($2.30M sales, $286k profit). Cleaning is documented in <code>src/prepare_data.py</code> (mixed date formats and a non-UTF-8 file).</p>
+  <p><b>Metrics.</b> Revenue = Sales (already net of discount). Profit is as supplied. Margin = profit ÷ revenue. Discount % = 1 − revenue ÷ list-price sales. Cohort = year of a customer's first order in the data.</p>
   <p><b>Stack.</b> Python (pandas) for analysis → <code>data/metrics.json</code> → this page (Chart.js). Source is in the <a href="https://github.com/masukundani-png/brightleaf-sales-analysis">GitHub repo</a>.</p>
-  <p><b>SQL.</b> The same analysis is written as 10 SQL queries (CTEs and window functions): <a href="https://github.com/masukundani-png/brightleaf-sales-analysis/blob/main/sql/queries.sql"><code>sql/queries.sql</code></a>. A script runs them and checks every result against the pandas output.</p>
+  <p><b>SQL.</b> The same analysis is written as 12 SQL queries (CTEs and window functions): <a href="https://github.com/masukundani-png/brightleaf-sales-analysis/blob/main/sql/queries.sql"><code>sql/queries.sql</code></a>. A script runs them and checks every result against the pandas output.</p>
 </div>
-<footer>Built as a portfolio project. All figures are from a fictional dataset.</footer>
+<footer>Built as a portfolio project using the public Sample – Superstore dataset. All figures describe a fictional retailer.</footer>
 </div>
 
 <script>
 const M = /*METRICS*/;
 const $ = id => document.getElementById(id);
-const usd = n => '$' + Math.round(n).toLocaleString('en-US');
-const k = n => '$' + (n/1000).toFixed(n>=100000?0:1) + 'k';
+const usd = n => (n<0?'-':'') + '$' + Math.round(Math.abs(n)).toLocaleString('en-US');
+const k = n => (n<0?'-':'') + '$' + (Math.abs(n)/1000).toFixed(Math.abs(n)>=100000?0:1) + 'k';
 const BR='#7a4b2a', TAN='#d9a05b', RED='#b3402e', GRN='#2f7d4f', GREY='#c9bfb2';
 Chart.defaults.font.family = 'system-ui,sans-serif'; Chart.defaults.color = '#6b7280';
 Chart.defaults.maintainAspectRatio = false; Chart.defaults.plugins.legend.labels.boxWidth = 12;
 const grid = {color:'#eee8df'};
+const Y = M.years, L = String(Y[Y.length-1]), P = String(Y[Y.length-2]);
 
 // KPIs
-const a=M.kpi['2024'], b=M.kpi['2025'], ch=(x,y)=>((y/x-1)*100);
-const card=(l,v,d,inv)=>`<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d ${d>=0?'up':'down'}">${d>=0?'▲':'▼'} ${Math.abs(d).toFixed(1)}${inv} vs 2024</div></div>`;
-$('kpis').innerHTML = card('Revenue 2025',usd(b.revenue),ch(a.revenue,b.revenue),'%') + card('Gross profit 2025',usd(b.profit),ch(a.profit,b.profit),'%')
-  + card('Orders 2025',b.orders.toLocaleString(),ch(a.orders,b.orders),'%') + card('Avg order value','$'+b.aov.toFixed(2),ch(a.aov,b.aov),'%')
-  + card('Gross margin',b.margin+'%',b.margin-a.margin,' pts');
-$('g').textContent = '+'+ch(a.revenue,b.revenue).toFixed(0)+'% year over year';
+const a=M.kpi[P], b=M.kpi[L], ch=(x,y)=>((y/x-1)*100);
+const card=(l,v,d,u)=>`<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d ${d>=0?'up':'down'}">${d>=0?'▲':'▼'} ${Math.abs(d).toFixed(1)}${u} vs ${P}</div></div>`;
+$('kpis').innerHTML = card('Revenue '+L,usd(b.revenue),ch(a.revenue,b.revenue),'%') + card('Profit '+L,usd(b.profit),ch(a.profit,b.profit),'%')
+  + card('Orders '+L,b.orders.toLocaleString(),ch(a.orders,b.orders),'%') + card('Avg order value','$'+b.aov.toFixed(2),ch(a.aov,b.aov),'%')
+  + card('Profit margin',b.margin+'%',b.margin-a.margin,' pts');
+$('g').textContent = ch(a.revenue,b.revenue).toFixed(0)+'%'; $('m').textContent = M.kpi_all.margin.toFixed(0)+'%';
 $('q4').textContent = M.q4_share+'%';
 
 // Monthly
@@ -149,35 +150,34 @@ $('mt').onclick = e => { if(e.target.dataset.k){ [...$('mt').children].forEach(x
 // Category
 const cat = M.category;
 new Chart($('cCat'),{data:{labels:cat.map(x=>x.name),datasets:[
-  {type:'bar',label:'Revenue',data:cat.map(x=>x.revenue),backgroundColor:cat.map(x=>x.name==='Equipment'?TAN:BR),yAxisID:'y',borderRadius:4,order:2},
+  {type:'bar',label:'Revenue',data:cat.map(x=>x.revenue),backgroundColor:cat.map(x=>x.name==='Furniture'?TAN:BR),yAxisID:'y',borderRadius:4,order:2},
   {type:'line',label:'Margin %',data:cat.map(x=>x.margin),borderColor:RED,backgroundColor:RED,yAxisID:'y1',pointRadius:5,tension:0,order:1}]},
-  options:{scales:{x:{grid:{display:false}},y:{grid,ticks:{callback:k}},y1:{position:'right',grid:{display:false},min:0,max:60,ticks:{callback:v=>v+'%'}}}}});
-$('eqm').textContent = cat.find(x=>x.name==='Equipment').margin+'%';
+  options:{scales:{x:{grid:{display:false}},y:{grid,ticks:{callback:k}},y1:{position:'right',grid:{display:false},min:0,max:25,ticks:{callback:v=>v+'%'}}}}});
+$('fm').textContent = cat.find(x=>x.name==='Furniture').margin+'%';
 
-// Channel
-const chn = M.channel;
-new Chart($('cChan'),{type:'bar',data:{labels:chn.map(x=>x.name),datasets:[
-  {label:'Gross margin %',data:chn.map(x=>x.margin),backgroundColor:chn.map(x=>x.name==='Paid Social'?RED:BR),borderRadius:4},
-  {label:'Repeat rate %',data:chn.map(x=>M.repeat[x.name]),backgroundColor:TAN,borderRadius:4}]},
-  options:{scales:{x:{grid:{display:false}},y:{grid,ticks:{callback:v=>v+'%'},beginAtZero:true}}}});
-const ps = chn.find(x=>x.name==='Paid Social');
-$('psm').textContent = ps.margin+'%'; $('psr').textContent = M.repeat['Paid Social']+'%';
+// Sub-category
+const sc = M.subcategory;
+new Chart($('cSub'),{type:'bar',data:{labels:sc.map(x=>x.name),datasets:[{data:sc.map(x=>x.margin),backgroundColor:sc.map(x=>x.margin<0?RED:BR),borderRadius:3}]},
+  options:{indexAxis:'y',plugins:{legend:{display:false},tooltip:{callbacks:{afterLabel:c=>usd(sc[c.dataIndex].profit)+' profit on '+usd(sc[c.dataIndex].revenue)}}},scales:{x:{grid,ticks:{callback:v=>v+'%'}},y:{grid:{display:false}}}}});
+const tb = sc.find(x=>x.name==='Tables'); $('tm').textContent = tb.margin+'%'; $('tp').textContent = usd(tb.profit);
 
 // Discount bands
-new Chart($('cDisc'),{type:'bar',data:{labels:M.discount_bands.map(x=>x.band),datasets:[{label:'Gross margin %',data:M.discount_bands.map(x=>x.margin),backgroundColor:[GRN,BR,TAN,RED],borderRadius:4}]},
-  options:{plugins:{legend:{display:false},tooltip:{callbacks:{afterLabel:c=>M.discount_bands[c.dataIndex].share+'% of revenue'}}},scales:{x:{grid:{display:false},title:{display:true,text:'Discount applied'}},y:{grid,ticks:{callback:v=>v+'%'},beginAtZero:true}}}});
-
-// Holiday
-const hm = M.holiday_margin, hn = Object.keys(hm);
-new Chart($('cHol'),{type:'bar',data:{labels:hn,datasets:[{label:'Rest of year',data:hn.map(n=>hm[n].rest),backgroundColor:BR,borderRadius:4},{label:'Nov–Dec',data:hn.map(n=>hm[n].holiday),backgroundColor:TAN,borderRadius:4}]},
-  options:{scales:{x:{grid:{display:false}},y:{grid,ticks:{callback:v=>v+'%'},beginAtZero:true}}}});
-$('eqr').textContent = hm.Equipment.rest+'%'; $('eqh').textContent = hm.Equipment.holiday+'%';
+const db = M.discount_bands, dcol = db.map(x=>x.margin<0?RED:(x.margin>25?GRN:BR));
+new Chart($('cDisc'),{type:'bar',data:{labels:db.map(x=>x.band),datasets:[{data:db.map(x=>x.margin),backgroundColor:dcol,borderRadius:4}]},
+  options:{plugins:{legend:{display:false},tooltip:{callbacks:{afterLabel:c=>db[c.dataIndex].lines.toLocaleString()+' order lines, '+db[c.dataIndex].share+'% of revenue'}}},scales:{x:{grid:{display:false},title:{display:true,text:'Discount applied'}},y:{grid,ticks:{callback:v=>v+'%'}}}}});
+new Chart($('cDiscP'),{type:'bar',data:{labels:db.map(x=>x.band),datasets:[{data:db.map(x=>x.profit),backgroundColor:dcol,borderRadius:4}]},
+  options:{plugins:{legend:{display:false}},scales:{x:{grid:{display:false},title:{display:true,text:'Discount applied'}},y:{grid,ticks:{callback:k}}}}});
+$('o20s').textContent = M.over20.line_share+'%'; $('o20p').textContent = usd(-M.over20.profit);
+$('o20u').textContent = Math.round(-M.over20.profit/M.kpi_all.profit*100)+'%';
 
 // Region
-const rg = [...M.region].sort((x,y)=>y.yoy-x.yoy);
-new Chart($('cReg'),{type:'bar',data:{labels:rg.map(x=>x.name),datasets:[{data:rg.map(x=>x.yoy),backgroundColor:rg.map(x=>x.yoy<0?RED:BR),borderRadius:4}]},
-  options:{plugins:{legend:{display:false},tooltip:{callbacks:{afterLabel:c=>usd(rg[c.dataIndex].y2024)+' → '+usd(rg[c.dataIndex].y2025)}}},scales:{x:{grid:{display:false}},y:{grid,ticks:{callback:v=>v+'%'}}}}});
-$('wy').textContent = M.region.find(x=>x.name==='West').yoy+'% YoY';
+const rg = M.region;
+new Chart($('cReg'),{type:'bar',data:{labels:rg.map(x=>x.name),datasets:[
+  {label:'Profit margin %',data:rg.map(x=>x.margin),backgroundColor:rg.map(x=>x.name==='Central'?RED:BR),borderRadius:4},
+  {label:'Revenue growth '+L+' %',data:rg.map(x=>x.yoy),backgroundColor:TAN,borderRadius:4}]},
+  options:{scales:{x:{grid:{display:false}},y:{grid,ticks:{callback:v=>v+'%'}}}}});
+const ce = rg.find(x=>x.name==='Central'), we = rg.find(x=>x.name==='West');
+$('cm').textContent = ce.margin+'%'; $('cy').textContent = ce.yoy+'%'; $('cd').textContent = ce.discount+'%'; $('wd').textContent = we.discount+'%';
 
 // Pareto
 const pa = [{pct_customers:0,pct_revenue:0},...M.pareto];
@@ -185,28 +185,27 @@ new Chart($('cPar'),{type:'line',data:{labels:pa.map(x=>x.pct_customers+'%'),dat
   {label:'Actual',data:pa.map(x=>x.pct_revenue),borderColor:BR,backgroundColor:'rgba(122,75,42,.12)',fill:true,pointRadius:2,tension:.2},
   {label:'Equal distribution',data:pa.map(x=>x.pct_customers),borderColor:GREY,borderDash:[5,4],pointRadius:0}]},
   options:{scales:{x:{grid:{display:false},title:{display:true,text:'Customers (ranked by spend)'}},y:{grid,ticks:{callback:v=>v+'%'},max:100}}}});
-$('t20').textContent = M.top20_share+'%'; $('rr').textContent = M.repeat_overall+'%';
+$('t20').textContent = M.top20_share+'%'; $('opc').textContent = M.orders_per_customer;
 
 // Cohort heatmap
-const ages=[...Array(8).keys()];
+const ages=[...Array(Y.length).keys()];
 const shade=v=>{const t=Math.min(v,100)/100, a=Math.pow(t,.55);return `background:rgba(122,75,42,${(0.08+a*0.92).toFixed(2)});color:${a>.5?'#fff':'#1f2328'}`};
-$('heat').innerHTML='<tr><th>Cohort</th><th>Customers</th>'+ages.map(a=>`<th>${a?'Q+'+a:'Q0'}</th>`).join('')+'</tr>'
+$('heat').innerHTML='<tr><th>First year</th><th>Customers</th>'+ages.map(a=>`<th>${a?'Year +'+a:'Year 0'}</th>`).join('')+'</tr>'
  + M.cohorts.map(c=>`<tr><td class="h">${c.cohort}</td><td>${c.size}</td>`+c.ret.map(v=>v===null?'<td class="e"></td>':`<td class="c" style="${shade(v)}">${v.toFixed(0)}%</td>`).join('')+'</tr>').join('')
  + '<tr class="avg"><td class="h">Average</td><td></td>'+M.cohort_avg.map(v=>`<td>${v.toFixed(0)}%</td>`).join('')+'</tr>';
-$('r1').textContent=M.cohort_avg[1].toFixed(0)+'%'; $('r4').textContent=M.cohort_avg[4].toFixed(0)+'%';
-$('c24').textContent=M.cohorts[0].ret[1].toFixed(0)+'%'; $('c25').textContent=M.cohorts[6].ret[1].toFixed(0)+'%';
+const cs = y => M.cohorts.find(c=>c.cohort===String(y)).size;
+$('r1').textContent=M.cohort_avg[1].toFixed(0)+'%'; $('rep').textContent=M.repeat_overall.toFixed(0)+'%';
+$('n15').textContent=cs(2015); $('n16').textContent=cs(2016); $('n17').textContent=cs(2017);
 
 // Recommendations
-const o = M.opportunities;
+const o = M.opportunities, tablesDisc = M.subcategory.find(x=>x.name==='Tables').discount;
 const recs = [
- ['Re-balance Paid Social spend toward Email and Referral',`Paid Social brings ${usd(o.paid_social_revenue)} of revenue at ${ps.margin}% margin with a ${M.repeat['Paid Social']}% repeat rate, versus ${M.repeat['Email']}% for Email. Tighten offers and put first-order customers into an email nurture flow.`,`Est. +${usd(o.paid_social_profit_uplift)} profit from closing half the margin gap to other channels`],
- ['Cap holiday Equipment discounts and bundle instead',`Holiday promotions pushed Equipment margin from ${hm.Equipment.rest}% to ${hm.Equipment.holiday}% on ${usd(o.equipment_holiday_revenue)} of Nov–Dec revenue. Replace blanket markdowns with bundles (grinder + beans) that protect price.`,`Est. +${usd(o.equipment_profit_uplift)} profit if margin held at the year-round level`],
- ['Run a root-cause review of the West region',`West revenue fell ${usd(o.west_revenue_lost)} (${M.region.find(x=>x.name==='West').yoy}%) while every other region grew. Check fulfilment times, local competitors and channel mix before spending to win it back.`,`Est. ${usd(o.west_profit_at_risk)} gross profit at risk annually`],
- ['Fix the first 90 days after a first order',`Only ${M.cohort_avg[1].toFixed(0)}% of new customers reorder in the next quarter and the rate has slipped for recent cohorts. A post-purchase email flow with a timed reorder reminder and a subscription offer targets the biggest drop-off in the funnel.`,'Strategic: every +1 pt of Q+1 retention adds ~'+Math.round(M.kpi['2025'].customers*0.01)+' returning customers a year'],
- ['Protect and grow the top-customer base',`The top 20% of customers drive ${M.top20_share}% of revenue. A loyalty tier and subscription upsell (${cat.find(x=>x.name==='Subscriptions').margin}% margin, highest of any category) would deepen the relationship with the people who matter most.`,'Strategic: lifts margin mix and repeat rate'],
+ ['Stop discounting beyond 20%',`${M.over20.lines.toLocaleString()} order lines (${M.over20.line_share}% of lines) were discounted by more than 20% and together lost ${usd(o.over20_loss)}, a ${M.over20.margin}% margin. Cap discounts at 20% and require sign-off above it.`,`Est. up to +${usd(o.over20_loss)} profit (about +${Math.round(o.over20_loss/o.total_profit*100)}%) if those lines broke even, before any lost volume`],
+ ['Fix pricing on Tables, Bookcases and Supplies',`These three sub-categories lose ${usd(o.loss_subcat_total)} between them. Tables alone lose ${usd(-M.subcategory.find(x=>x.name==='Tables').profit)} on average discounts of ${tablesDisc}%. Reprice, cut the discounting, or drop the weakest products.`,`Est. +${usd(o.loss_subcat_total)} profit if they broke even`],
+ ['Close half the margin gap in the Central region',`Central earns ${o.central_margin}% on ${usd(o.central_revenue)} of revenue, against ${o.rest_margin}% elsewhere, and discounts most heavily. Review its discount rules and product mix before adding spend.`,`Est. +${usd(o.central_uplift)} profit from closing half the gap`],
+ ['Rebuild customer acquisition',`Growth is coming from existing customers: new customers fell from ${cs(2015)} (2015) to ${cs(2016)} (2016) and ${cs(2017)} (2017), while the top 20% of customers already provide ${M.top20_share}% of revenue. Put a repeatable acquisition channel in place and protect the best accounts with a loyalty offer.`,'Strategic: reduces dependence on a shrinking customer base'],
 ];
 $('recs').innerHTML = recs.map(r=>`<div class="rec"><h3>${r[0]}</h3><p>${r[1]}</p><span class="tag">${r[2]}</span></div>`).join('');
-$('nl').textContent = M.monthly.reduce((s,x)=>s+x.orders,0).toLocaleString();
 </script>
 </body>
 </html>
