@@ -60,7 +60,7 @@ a{color:var(--brand)}
 <header>
   <div class="eyebrow">Business analysis case study</div>
   <h1>Where does Superstore make — and lose — money?</h1>
-  <p class="lede">Four years of orders (2014–2017) from <b>Sample – Superstore</b>, a widely used public retail dataset about a fictional US office-supplies retailer. Revenue grew <b id="g"></b> in 2017, but only about <b id="m"></b> of it is profit, and three problems explain why. The analysis is in <a href="https://github.com/masukundani-png/brightleaf-sales-analysis/blob/main/sql/queries.sql">SQL</a> and Python, with the <a href="https://github.com/masukundani-png/brightleaf-sales-analysis">code on GitHub</a>.</p>
+  <p class="lede">Four years of orders (2014–2017) from <b>Sample – Superstore</b>, a widely used public retail dataset about a fictional US office-supplies retailer. Revenue grew <b id="g"></b> in 2017, but only about <b id="m"></b> of it is profit, and three problems explain why. The analysis is in <a href="https://github.com/masukundani-png/superstore-sales-analysis/blob/main/sql/queries.sql">SQL</a> and Python, with the <a href="https://github.com/masukundani-png/superstore-sales-analysis">code on GitHub</a>.</p>
 </header>
 
 <section class="kpis" id="kpis"></section>
@@ -124,8 +124,8 @@ a{color:var(--brand)}
 <div class="card method">
   <p><b>Data.</b> <i>Sample – Superstore</i>: 9,994 order lines, 5,009 orders and 793 customers, January 2014 to December 2017. It is a public sample dataset for a fictional US retailer, widely used for teaching analytics, and was obtained from a public GitHub copy whose totals match the published figures ($2.30M sales, $286k profit). Cleaning is documented in <code>src/prepare_data.py</code> (mixed date formats and a non-UTF-8 file).</p>
   <p><b>Metrics.</b> Revenue = Sales (already net of discount). Profit is as supplied. Margin = profit ÷ revenue. Discount % = 1 − revenue ÷ list-price sales. Cohort = year of a customer's first order in the data.</p>
-  <p><b>Stack.</b> Python (pandas) for analysis → <code>data/metrics.json</code> → this page (Chart.js). Source is in the <a href="https://github.com/masukundani-png/brightleaf-sales-analysis">GitHub repo</a>.</p>
-  <p><b>SQL.</b> The same analysis is written as 12 SQL queries (CTEs and window functions): <a href="https://github.com/masukundani-png/brightleaf-sales-analysis/blob/main/sql/queries.sql"><code>sql/queries.sql</code></a>. A script runs them and checks every result against the pandas output.</p>
+  <p><b>Stack.</b> Python (pandas) for analysis → <code>data/metrics.json</code> → this page (Chart.js). Source is in the <a href="https://github.com/masukundani-png/superstore-sales-analysis">GitHub repo</a>.</p>
+  <p><b>SQL.</b> The same analysis is written as 12 SQL queries (CTEs and window functions): <a href="https://github.com/masukundani-png/superstore-sales-analysis/blob/main/sql/queries.sql"><code>sql/queries.sql</code></a>. A script runs them and checks every result against the pandas output.</p>
 </div>
 <footer>Built as a portfolio project using the public Sample – Superstore dataset. All figures describe a fictional retailer.</footer>
 </div>

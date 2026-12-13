@@ -3,7 +3,7 @@
 A business-analysis case study on four years of orders from the public **Sample – Superstore** dataset
 (a fictional US office-supplies retailer): where does it make money, and where does profit leak?
 
-**Live report:** https://masukundani-png.github.io/brightleaf-sales-analysis/ (or open `index.html`)
+**Live report:** https://masukundani-png.github.io/superstore-sales-analysis/ (or open `index.html`)
 
 ## Key findings
 - Revenue grew 20% in 2017 to $733k, but the profit margin is only ~12.7% (12.5% over four years).
