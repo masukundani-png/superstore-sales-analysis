@@ -1,0 +1,544 @@
+{
+ "kpi": {
+  "2024": {
+   "revenue": 138257.0,
+   "profit": 52123.0,
+   "orders": 4012,
+   "customers": 2067,
+   "aov": 34.46,
+   "margin": 37.7
+  },
+  "2025": {
+   "revenue": 177943.0,
+   "profit": 68457.0,
+   "orders": 5088,
+   "customers": 2649,
+   "aov": 34.97,
+   "margin": 38.5
+  }
+ },
+ "monthly": [
+  {
+   "month": "2024-01",
+   "revenue": 6742.0,
+   "profit": 2544.0,
+   "orders": 184
+  },
+  {
+   "month": "2024-02",
+   "revenue": 6277.0,
+   "profit": 2395.0,
+   "orders": 177
+  },
+  {
+   "month": "2024-03",
+   "revenue": 10575.0,
+   "profit": 3973.0,
+   "orders": 283
+  },
+  {
+   "month": "2024-04",
+   "revenue": 9572.0,
+   "profit": 3649.0,
+   "orders": 290
+  },
+  {
+   "month": "2024-05",
+   "revenue": 10899.0,
+   "profit": 4280.0,
+   "orders": 334
+  },
+  {
+   "month": "2024-06",
+   "revenue": 10984.0,
+   "profit": 4249.0,
+   "orders": 320
+  },
+  {
+   "month": "2024-07",
+   "revenue": 10228.0,
+   "profit": 3835.0,
+   "orders": 310
+  },
+  {
+   "month": "2024-08",
+   "revenue": 11417.0,
+   "profit": 4482.0,
+   "orders": 336
+  },
+  {
+   "month": "2024-09",
+   "revenue": 13254.0,
+   "profit": 5094.0,
+   "orders": 360
+  },
+  {
+   "month": "2024-10",
+   "revenue": 15578.0,
+   "profit": 6161.0,
+   "orders": 429
+  },
+  {
+   "month": "2024-11",
+   "revenue": 15711.0,
+   "profit": 5451.0,
+   "orders": 481
+  },
+  {
+   "month": "2024-12",
+   "revenue": 17020.0,
+   "profit": 6010.0,
+   "orders": 508
+  },
+  {
+   "month": "2025-01",
+   "revenue": 15074.0,
+   "profit": 5958.0,
+   "orders": 413
+  },
+  {
+   "month": "2025-02",
+   "revenue": 13663.0,
+   "profit": 5176.0,
+   "orders": 387
+  },
+  {
+   "month": "2025-03",
+   "revenue": 14650.0,
+   "profit": 5824.0,
+   "orders": 409
+  },
+  {
+   "month": "2025-04",
+   "revenue": 15711.0,
+   "profit": 6175.0,
+   "orders": 440
+  },
+  {
+   "month": "2025-05",
+   "revenue": 16469.0,
+   "profit": 6479.0,
+   "orders": 445
+  },
+  {
+   "month": "2025-06",
+   "revenue": 14976.0,
+   "profit": 5967.0,
+   "orders": 423
+  },
+  {
+   "month": "2025-07",
+   "revenue": 12714.0,
+   "profit": 4821.0,
+   "orders": 355
+  },
+  {
+   "month": "2025-08",
+   "revenue": 14497.0,
+   "profit": 5621.0,
+   "orders": 400
+  },
+  {
+   "month": "2025-09",
+   "revenue": 14497.0,
+   "profit": 5647.0,
+   "orders": 422
+  },
+  {
+   "month": "2025-10",
+   "revenue": 14342.0,
+   "profit": 5570.0,
+   "orders": 421
+  },
+  {
+   "month": "2025-11",
+   "revenue": 15561.0,
+   "profit": 5605.0,
+   "orders": 476
+  },
+  {
+   "month": "2025-12",
+   "revenue": 15788.0,
+   "profit": 5613.0,
+   "orders": 497
+  }
+ ],
+ "category": [
+  {
+   "name": "Equipment",
+   "revenue": 80898.0,
+   "profit": 19034.0,
+   "margin": 23.5,
+   "discount": 10.5,
+   "orders": 1351
+  },
+  {
+   "name": "Subscriptions",
+   "revenue": 73654.0,
+   "profit": 35788.0,
+   "margin": 48.6,
+   "discount": 8.1,
+   "orders": 1068
+  },
+  {
+   "name": "Whole Bean",
+   "revenue": 71946.0,
+   "profit": 32439.0,
+   "margin": 45.1,
+   "discount": 8.2,
+   "orders": 3517
+  },
+  {
+   "name": "Ground & Pods",
+   "revenue": 55065.0,
+   "profit": 19355.0,
+   "margin": 35.1,
+   "discount": 10.6,
+   "orders": 2452
+  },
+  {
+   "name": "Merch & Gifts",
+   "revenue": 34636.0,
+   "profit": 13963.0,
+   "margin": 40.3,
+   "discount": 8.2,
+   "orders": 712
+  }
+ ],
+ "channel": [
+  {
+   "name": "Organic Search",
+   "revenue": 100899.0,
+   "profit": 41187.0,
+   "margin": 40.8,
+   "discount": 5.2,
+   "orders": 2813
+  },
+  {
+   "name": "Email",
+   "revenue": 88978.0,
+   "profit": 35110.0,
+   "margin": 39.5,
+   "discount": 7.0,
+   "orders": 2454
+  },
+  {
+   "name": "Paid Social",
+   "revenue": 67317.0,
+   "profit": 21826.0,
+   "margin": 32.4,
+   "discount": 17.1,
+   "orders": 2112
+  },
+  {
+   "name": "Marketplace",
+   "revenue": 32319.0,
+   "profit": 11898.0,
+   "margin": 36.8,
+   "discount": 11.3,
+   "orders": 962
+  },
+  {
+   "name": "Referral",
+   "revenue": 26686.0,
+   "profit": 10558.0,
+   "margin": 39.6,
+   "discount": 6.3,
+   "orders": 759
+  }
+ ],
+ "region": [
+  {
+   "name": "East",
+   "y2024": 38639.0,
+   "y2025": 49730.0,
+   "yoy": 28.7
+  },
+  {
+   "name": "North",
+   "y2024": 40767.0,
+   "y2025": 59309.0,
+   "yoy": 45.5
+  },
+  {
+   "name": "South",
+   "y2024": 34873.0,
+   "y2025": 48474.0,
+   "yoy": 39.0
+  },
+  {
+   "name": "West",
+   "y2024": 23978.0,
+   "y2025": 20431.0,
+   "yoy": -14.8
+  }
+ ],
+ "pareto": [
+  {
+   "pct_customers": 5,
+   "pct_revenue": 19.0
+  },
+  {
+   "pct_customers": 10,
+   "pct_revenue": 31.7
+  },
+  {
+   "pct_customers": 15,
+   "pct_revenue": 41.7
+  },
+  {
+   "pct_customers": 20,
+   "pct_revenue": 50.2
+  },
+  {
+   "pct_customers": 25,
+   "pct_revenue": 57.3
+  },
+  {
+   "pct_customers": 30,
+   "pct_revenue": 63.4
+  },
+  {
+   "pct_customers": 35,
+   "pct_revenue": 68.8
+  },
+  {
+   "pct_customers": 40,
+   "pct_revenue": 73.5
+  },
+  {
+   "pct_customers": 45,
+   "pct_revenue": 77.7
+  },
+  {
+   "pct_customers": 50,
+   "pct_revenue": 81.4
+  },
+  {
+   "pct_customers": 55,
+   "pct_revenue": 84.8
+  },
+  {
+   "pct_customers": 60,
+   "pct_revenue": 87.7
+  },
+  {
+   "pct_customers": 65,
+   "pct_revenue": 90.3
+  },
+  {
+   "pct_customers": 70,
+   "pct_revenue": 92.5
+  },
+  {
+   "pct_customers": 75,
+   "pct_revenue": 94.3
+  },
+  {
+   "pct_customers": 80,
+   "pct_revenue": 96.0
+  },
+  {
+   "pct_customers": 85,
+   "pct_revenue": 97.4
+  },
+  {
+   "pct_customers": 90,
+   "pct_revenue": 98.3
+  },
+  {
+   "pct_customers": 95,
+   "pct_revenue": 99.2
+  },
+  {
+   "pct_customers": 100,
+   "pct_revenue": 100.0
+  }
+ ],
+ "top20_share": 50.2,
+ "repeat": {
+  "Email": 67.7,
+  "Marketplace": 50.7,
+  "Organic Search": 64.3,
+  "Paid Social": 40.9,
+  "Referral": 63.4
+ },
+ "repeat_overall": 56.3,
+ "discount_bands": [
+  {
+   "band": "0\u20135%",
+   "margin": 42.8,
+   "share": 38.3
+  },
+  {
+   "band": "5\u201310%",
+   "margin": 39.9,
+   "share": 29.0
+  },
+  {
+   "band": "10\u201320%",
+   "margin": 33.2,
+   "share": 28.4
+  },
+  {
+   "band": "20%+",
+   "margin": 17.8,
+   "share": 4.3
+  }
+ ],
+ "q4_share": 29.7,
+ "holiday_margin": {
+  "Equipment": {
+   "holiday": 14.5,
+   "rest": 25.5
+  },
+  "Ground & Pods": {
+   "holiday": 27.3,
+   "rest": 37.1
+  },
+  "Merch & Gifts": {
+   "holiday": 40.7,
+   "rest": 40.2
+  },
+  "Subscriptions": {
+   "holiday": 48.3,
+   "rest": 48.7
+  },
+  "Whole Bean": {
+   "holiday": 45.3,
+   "rest": 45.0
+  }
+ },
+ "cohorts": [
+  {
+   "cohort": "2024Q1",
+   "size": 474,
+   "ret": [
+    100.0,
+    41.4,
+    22.4,
+    11.4,
+    8.6,
+    3.6,
+    2.3,
+    1.9
+   ]
+  },
+  {
+   "cohort": "2024Q2",
+   "size": 483,
+   "ret": [
+    100.0,
+    39.1,
+    23.8,
+    14.5,
+    10.6,
+    5.2,
+    2.9,
+    null
+   ]
+  },
+  {
+   "cohort": "2024Q3",
+   "size": 454,
+   "ret": [
+    100.0,
+    40.3,
+    22.5,
+    13.2,
+    7.7,
+    5.5,
+    null,
+    null
+   ]
+  },
+  {
+   "cohort": "2024Q4",
+   "size": 656,
+   "ret": [
+    100.0,
+    38.7,
+    19.8,
+    13.7,
+    7.8,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "cohort": "2025Q1",
+   "size": 431,
+   "ret": [
+    100.0,
+    36.4,
+    16.9,
+    8.6,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "cohort": "2025Q2",
+   "size": 500,
+   "ret": [
+    100.0,
+    39.0,
+    21.8,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "cohort": "2025Q3",
+   "size": 462,
+   "ret": [
+    100.0,
+    34.4,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "cohort": "2025Q4",
+   "size": 652,
+   "ret": [
+    100.0,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  }
+ ],
+ "cohort_avg": [
+  100.0,
+  38.5,
+  21.2,
+  12.4,
+  8.6,
+  4.8,
+  2.6,
+  1.9
+ ],
+ "opportunities": {
+  "equipment_holiday_revenue": 14458.0,
+  "equipment_profit_uplift": 1590.0,
+  "paid_social_revenue": 67317.0,
+  "paid_social_profit_uplift": 2827.0,
+  "west_revenue_lost": 3547.0,
+  "west_profit_at_risk": 1366.0
+ }
+}
