@@ -110,7 +110,8 @@ a{color:var(--brand)}
 <div class="card method">
   <p><b>Data.</b> Synthetic dataset of <span id="nl"></span> order lines generated with a fixed seed (<code>src/generate_data.py</code>) to mimic a real e-commerce business. No real company or customer data is used.</p>
   <p><b>Metrics.</b> Cohort = quarter of a customer's first order. Revenue = units × list price × (1 − discount). Profit = revenue − units × unit cost (gross profit; excludes shipping, marketing and overhead). Repeat rate = customers with 2+ orders ÷ customers.</p>
-  <p><b>Stack.</b> Python (pandas) for analysis → <code>data/metrics.json</code> → this page (Chart.js). Source and notebook-style scripts are in the repo.</p>
+  <p><b>Stack.</b> Python (pandas) for analysis → <code>data/metrics.json</code> → this page (Chart.js). Source is in the <a href="https://github.com/masukundani-png/brightleaf-sales-analysis">GitHub repo</a>.</p>
+  <p><b>SQL.</b> The same analysis is written as 10 SQL queries (CTEs and window functions): <a href="https://github.com/masukundani-png/brightleaf-sales-analysis/blob/main/sql/queries.sql"><code>sql/queries.sql</code></a>. A script runs them and checks every result against the pandas output.</p>
 </div>
 <footer>Built as a portfolio project. All figures are from a fictional dataset.</footer>
 </div>
