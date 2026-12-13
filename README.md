@@ -19,7 +19,14 @@ pip install pandas numpy
 python src/generate_data.py   # -> data/orders.csv
 python src/analysis.py        # -> data/metrics.json
 python src/build.py           # -> index.html
+python sql/run_sql.py         # runs the SQL queries and checks them against the pandas results
 ```
+
+## SQL version
+`sql/queries.sql` has the same analysis as 10 standalone SQL queries (SQLite dialect): KPIs, monthly trend,
+category and channel margin, discount bands, holiday margin, regional growth, customer concentration and
+cohort retention (CTEs and window functions). Run `python sql/run_sql.py` to execute them on
+`data/orders.csv` and verify every result matches the pandas output (add `--show` to print the tables).
 
 ## Notes
 The dataset is synthetic (fixed seed) with realistic patterns built in; no real company data is used.
