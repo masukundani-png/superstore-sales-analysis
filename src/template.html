@@ -94,6 +94,18 @@ a{color:var(--brand)}
 <p class="sub">Ranked by estimated profit impact. Estimates are simple what-ifs on historical data, not forecasts.</p>
 <div class="recs" id="recs"></div>
 
+<h2>7. What I'd do next</h2>
+<p class="sub">The analysis answers "where does margin leak?". These are the follow-ups I would run before committing budget, and the limits of what this data can show.</p>
+<div class="grid next">
+  <div class="card"><h3>Test the fixes, don't just assume them</h3><p class="note">The profit estimates are what-ifs on past data. I would A/B test a capped Equipment holiday discount and a post-purchase email flow, with a control group, and measure the effect on margin and Q+1 retention.</p></div>
+  <div class="card"><h3>Add acquisition cost</h3><p class="note">Channel margin here is gross margin only. With ad spend per channel I could report profit after acquisition cost, which would likely make Paid Social look worse, and show whether Email and Referral can absorb more investment.</p></div>
+  <div class="card"><h3>Measure whether discounts pay off</h3><p class="note">The data shows what discounts cost in margin, but not the extra volume they bring. Comparing discounted and undiscounted weeks for the same products would estimate price sensitivity and the break-even discount.</p></div>
+  <div class="card"><h3>Find out why West is shrinking</h3><p class="note">Order data cannot explain it. I would add delivery times, stock-outs, returns and local competitor pricing, and check whether lost customers were from a specific channel or cohort.</p></div>
+  <div class="card"><h3>Estimate customer lifetime value</h3><p class="note">Combine cohort retention with order value and margin to value a new customer by channel. That would set a defensible ceiling on what to spend to acquire one.</p></div>
+  <div class="card"><h3>Forecast demand for stock and cash</h3><p class="note">A seasonal forecast built on the strong Q4 peak would guide inventory and cash planning, with a forecast range and a check against a simple repeat-last-year baseline.</p></div>
+</div>
+<p class="sub" style="margin-top:14px"><b>Limits of this project:</b> the data is synthetic, profit excludes shipping, returns, marketing and overhead, and cohort and channel numbers come from about 4,100 customers, so small differences should not be over-read.</p>
+
 <h2>Method &amp; data</h2>
 <div class="card method">
   <p><b>Data.</b> Synthetic dataset of <span id="nl"></span> order lines generated with a fixed seed (<code>src/generate_data.py</code>) to mimic a real e-commerce business. No real company or customer data is used.</p>
